@@ -1,0 +1,117 @@
+# Michael's blog editor  ->  logosdigitalagency.com/admin
+# Posts are saved as Markdown files in content/blog/ in the site's GitHub repo.
+# Netlify rebuilds the site when one is saved, so a published post is live about a minute later.
+# Editor docs: https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  repo: elishab-dotcom/logos-site
+  branch: main
+  commit_messages:
+    create: "Blog: new post {{slug}}"
+    update: "Blog: update {{slug}}"
+    delete: "Blog: delete {{slug}}"
+    uploadMedia: "Blog: upload {{path}}"
+    deleteMedia: "Blog: remove {{path}}"
+
+app_title: Logos Blog
+logo:
+  src: /assets/img/icon-192.png
+site_url: https://logosdigitalagency.com
+display_url: https://logosdigitalagency.com
+
+# Pictures: shrunk and converted to WebP in the browser before upload, so phone photos don't slow the site down
+media_folder: logos-site/media/blog
+public_folder: /media/blog
+media_libraries:
+  all:
+    max_file_size: 25000000
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1800
+        height: 1800
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  maxlength: 70
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    description: 'Write your post, switch on "Show on the website", then click Save. It goes live about a minute later.'
+    icon: edit_note
+    folder: content/blog
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    delete: true
+    slug: "{{title}}"
+    summary: "{{title}}  ·  {{published | ternary('Live', 'Draft')}}"
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    preview_path: "blog/{{slug}}.html"
+    thumbnail: false
+    fields:
+      - name: published
+        label: Show on the website
+        widget: boolean
+        default: false
+        hint: "Leave this **off** while you're writing — your post is saved but hidden. Switch it **on** and click Save to publish. It's live about a minute later."
+
+      - name: title
+        label: Title
+        widget: string
+        hint: "Write it the way a customer would ask it, e.g. *How much does a new roof cost in New Jersey?* Aim for under 70 characters."
+
+      - name: description
+        label: Short summary
+        widget: text
+        hint: "One or two sentences (about 150–160 characters). Shows under the title, on the blog page, and in Google's search results."
+
+      - name: category
+        label: Topic
+        widget: select
+        options: [SEO, Content marketing, Meta Ads, Websites, Local business]
+        default: SEO
+
+      - name: body
+        label: Post
+        widget: richtext
+        modes: [rich_text]
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+        editor_components: [image, table]
+        hint: "Use **Heading 2** for each section (they become the *In this post* list). Paste from Word or Google Docs is fine."
+
+      - name: date
+        label: Publish date
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        default: "{{now}}"
+        hint: "Today's date is filled in for you. Set it to the day you publish."
+
+      - name: query
+        label: Search phrase (optional)
+        widget: string
+        required: false
+        hint: "What a customer would type into Google to find this post, e.g. *how to get more google reviews*. It's shown on the post's card on the blog page."
+
+      - name: cover
+        label: Cover photo (optional)
+        widget: image
+        required: false
+        hint: "A wide (landscape) photo of your own work works best. No photo? The blog shows a branded card instead."
+
+      - name: cover_alt
+        label: Describe the cover photo
+        widget: string
+        required: false
+        hint: "One short sentence for people who can't see the picture (Google reads it too), e.g. *Michael reviewing a client's Google Business Profile*."

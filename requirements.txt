@@ -1,0 +1,4 @@
+# Used by source/build.py (Netlify installs these on every deploy)
+markdown-it-py==4.2.0
+PyYAML==6.0.3
+Pillow==12.3.0

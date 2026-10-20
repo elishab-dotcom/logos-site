@@ -1,0 +1,101 @@
+# Netlify configuration for logosdigitalagency.com (GitHub deploys)
+# Netlify runs build.py on every push, so posts saved at /admin turn into pages.
+[build]
+  command = "pip install -r requirements.txt && python3 source/build.py"
+  publish = "logos-site"
+  # Don't spend a deploy when Michael only saved a draft (each deploy costs Netlify credits)
+  ignore = "python3 source/skip_build.py"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+# Clean URLs: /seo also serves seo.html (internal links use the .html files so the site works anywhere)
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 200
+[[redirects]]
+  from = "/seo"
+  to = "/seo.html"
+  status = 200
+[[redirects]]
+  from = "/content-marketing"
+  to = "/content-marketing.html"
+  status = 200
+[[redirects]]
+  from = "/meta-ads"
+  to = "/meta-ads.html"
+  status = 200
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+[[redirects]]
+  from = "/who-we-serve"
+  to = "/who-we-serve.html"
+  status = 200
+[[redirects]]
+  from = "/free-audit"
+  to = "/free-audit.html"
+  status = 200
+[[redirects]]
+  from = "/audit"
+  to = "/free-audit.html"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 200
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+[[redirects]]
+  from = "/thank-you"
+  to = "/thank-you.html"
+  status = 200
+
+# Don't serve this config file or other non-site files
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"   # v1.7: lets the /admin GitHub sign-in popup report back
+# Private tools/pages: keep out of Google even if someone links to them
+[[headers]]
+  for = "/audit-builder/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+# Michael's blog editor: never in Google, never cached (so config changes show up right away)
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/thank-you*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you.html
+Disallow: /admin/
+
+Sitemap: https://logosdigitalagency.com/sitemap.xml

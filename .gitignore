@@ -1,0 +1,15 @@
+# Old zips, screenshots and Python cache don't belong in the repo
+*.zip
+screenshots/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Made by build.py on every deploy (card thumbnails + share images)
+logos-site/media/gen/
+
+# Audit Builder stays off GitHub/Netlify until handoff.
+# AT HANDOFF: delete the next line, commit, and it deploys with the site.
+logos-site/audit-builder/

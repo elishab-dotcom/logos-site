@@ -1,0 +1,18 @@
+/* Makes the editor's Preview pane use the website's fonts and colors (Sveltia CMS registerPreviewStyle). */
+@font-face { font-family: "Newsreader"; src: url("/assets/fonts/newsreader-var.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("/assets/fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("/assets/fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+body { font-family: "Plex", "Segoe UI", Helvetica, Arial, sans-serif; color: #1a1c20; font-size: 18px; line-height: 1.7; }
+h1, h2, h3 { font-family: "Newsreader", "Times New Roman", serif; font-weight: 500; color: #0f2440; line-height: 1.15; letter-spacing: -0.01em; }
+a { color: #3167aa; text-underline-offset: 3px; }
+strong { font-weight: 600; }
+li::marker { color: #3167aa; }
+blockquote { margin: 1.4em 0; padding: 14px 18px; border-left: 3px solid #3167aa; background: #eef3f9; border-radius: 0 10px 10px 0; font-size: 16px; }
+blockquote p { margin: 0; }
+img { max-width: 100%; height: auto; border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border: 1px solid #d6dee8; vertical-align: top; }
+th { background: #e4ecf6; color: #0f2440; }
+/* field labels in the preview stay small and quiet; the title reads like the real page */
+h4 { font-family: "Plex", "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #4b5668; margin: 24px 0 6px; }
+[data-key-path="title"] p.title { font-family: "Newsreader", "Times New Roman", serif; font-weight: 500; font-size: 34px; line-height: 1.1; color: #0f2440; margin: 0; }
