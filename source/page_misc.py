@@ -103,7 +103,7 @@ def build_contact():
       </div>
       <div class="way" id="book">
         <strong>Book a consultation</strong>
-        <a href="mailto:{EMAIL}?subject=Consultation%20request&body=Hi%20Michael%2C%0A%0AI%27d%20like%20to%20book%20a%20consultation.%20My%20business%20is%20...%20and%20a%20good%20time%20to%20talk%20is%20...">Request a 30-minute call</a>
+        {('<a href="' + BOOKING_URL + '">Pick a time for a 30-minute call</a>') if BOOKING_EXTERNAL else '<a href="mailto:' + EMAIL + '?subject=Consultation%20request&body=Hi%20Michael%2C%0A%0AI%27d%20like%20to%20book%20a%20consultation.%20My%20business%20is%20...%20and%20a%20good%20time%20to%20talk%20is%20...">Request a 30-minute call</a>'}
         <span>Walk through where your business is, what’s not working and what a realistic plan looks like.</span>
       </div>
       <div class="way">

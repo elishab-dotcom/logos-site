@@ -115,3 +115,18 @@ collections:
         widget: string
         required: false
         hint: "One short sentence for people who can't see the picture (Google reads it too), e.g. *Michael reviewing a client's Google Business Profile*."
+
+  - name: settings
+    label: Site settings
+    icon: settings
+    files:
+      - name: booking
+        label: Booking link
+        file: content/settings.yml
+        fields:
+          - name: booking_url
+            label: Booking link (Calendly)
+            widget: string
+            required: false
+            pattern: ['^(https://.+)?$', 'Paste the full link, starting with https://']
+            hint: "Paste your Calendly link for the 30-minute consultation, e.g. *https://calendly.com/your-name/30min*, then click Save. Every **Book a call** button on the site will use it about a minute later. Leave empty to send people to the Contact page instead."

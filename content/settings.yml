@@ -1,0 +1,4 @@
+# Site settings Michael can change at /admin (Site settings).
+# Booking link: paste the Calendly (or similar) link for the 30-minute consultation.
+# Empty = "Book a call" buttons go to the Contact page instead.
+booking_url: ""

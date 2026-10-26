@@ -3,7 +3,21 @@ SITE = "https://logosdigitalagency.com"
 PHONE = "908-809-2052"
 PHONE_TEL = "+19088092052"
 EMAIL = "michael_lopez@logosdigitalagency.com"
-BOOKING_URL = "contact.html#book"   # swap for Calendly/Cal.com link once Michael picks one
+# Booking link for every "Book a call" button. Michael sets it at /admin -> Site settings (content/settings.yml).
+# Empty -> buttons go to the Contact page's "Book a consultation" box (an email request) instead.
+def _settings():
+    import os, re
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content", "settings.yml")
+    try:
+        txt = open(p, encoding="utf-8").read()
+    except OSError:
+        return {}
+    m = re.search(r'^booking_url:\s*["\']?([^"\'\n]*)', txt, re.M)
+    return {"booking_url": (m.group(1).strip() if m else "")}
+_BOOK = _settings().get("booking_url", "")
+BOOKING_EXTERNAL = _BOOK.startswith("https://")
+import html as _hh
+BOOKING_URL = _hh.escape(_BOOK, quote=True) if BOOKING_EXTERNAL else "contact.html#book"
 
 # ---------- Security: Content-Security-Policy (v1.4) ----------
 # Every page carries this as a <meta> tag, so the browser only runs this site's own files.
