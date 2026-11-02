@@ -167,7 +167,7 @@ def build_seo():
 
 # ---------------- Content marketing ----------------
 def build_content():
-    title = "Content Marketing for NJ Small Businesses | Logos Digital Agency"
+    title = "Content Marketing for NJ Small Businesses | Logos"
     desc = "SEO blog posts, content planning, on-page optimization and publishing for New Jersey small businesses — content built around what your customers search."
     html = head(title, desc, "content-marketing.html", service_ld("Content marketing", desc, "content-marketing.html")) + header("content-marketing.html")
     html += f"""
@@ -227,7 +227,7 @@ def build_content():
 # ---------------- Meta Ads ----------------
 def build_meta():
     title = "Meta Ads Management for NJ Businesses | Logos Digital Agency"
-    desc = "Facebook and Instagram ad management for New Jersey home services, practices and local businesses — strategy, targeting, creative, testing and conversion tracking."
+    desc = "Facebook and Instagram ad management for New Jersey home services, practices and local businesses: strategy, targeting, creative and conversion tracking."
     html = head(title, desc, "meta-ads.html", service_ld("Meta Ads management", desc, "meta-ads.html")) + header("meta-ads.html")
     html += f"""
 <section class="page-hero">
