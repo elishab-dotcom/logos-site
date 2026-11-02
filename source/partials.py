@@ -259,7 +259,19 @@ def audit_form(variant="inline", source="home-hero", dark=False):
   <div class="form-status" role="status" aria-live="polite"></div>
 </form>"""
 
-def closing(heading="Find out where your website stands.", sub=f"Free SEO audit, reviewed by Michael within 48 hours. Or call <span class=\"nowrap\">{PHONE}</span>.", source="closing"):
+def closing(heading="Find out where your website stands.", sub=f"Free SEO audit, reviewed by Michael within 48 hours. Or call <span class=\"nowrap\">{PHONE}</span>.", source="closing", visual=""):
+    if visual:  # v1.8 preview: home closing with the New Jersey map beside the text
+        return f"""
+<section class="section band-navy closing has-visual">
+  <div class="wrap closing-grid">
+    <div class="cl-text"><h2>{heading}</h2>
+    <p class="lede">{sub}</p></div>
+    <div class="cl-visual">{visual}</div>
+    <div class="cl-form">{audit_form("inline", source)}
+    <p class="form-note">Prefer to talk first? <a href="{BOOKING_URL}">Book a 30-minute call</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
+  </div>
+</section>
+"""
     return f"""
 <section class="section band-navy closing">
   <div class="wrap">
@@ -502,3 +514,27 @@ def vendors_compare():
   <thead><tr><td></td><th scope="col" class="c-them">Three vendors</th><th scope="col" class="c-us">Logos</th></tr></thead>
   <tbody>{body}</tbody>
 </table>"""
+
+
+# ---------- v1.8 preview: New Jersey map for the home closing band ----------
+# County lines from US Census (us-atlas 10m), Mercator fit to 300x440. Pins = NJ towns; the first (Somerville) is where the zoom starts.
+NJ_LAND = "M58.9,280.7L67,274.2L78.4,272.6L86,269.7L95.5,265.7L96.9,253.6L105.9,248L117.3,238.1L132.5,232.1L138.1,224.6L142.9,225.7L150.5,220.5L144.3,209.4L134.8,203.3L131.5,195.6L121.5,187.5L118.2,177.4L106.4,174.6L104.5,167.9L105.4,153.7L100.7,148.1L92.6,148.9L88.8,144.1L87.9,141.1L87.4,134.4L90.7,129.9L86.9,126.6L91.2,111.6L96.4,112.4L107.3,95.4L101.2,86.1L98.3,78.3L96.4,74.7L110.6,65.8L118.2,56.2L114.9,56.6L124.4,48.5L129.6,41.1L136.2,22.4L146.7,12L154.3,10L197.4,37L215,47.7L218.3,49.4L258.6,73.2L260,73.3L257.2,87.2L254.8,93.5L248.2,107.9L244.9,113.9L243,123.6L240.1,126.9L236.8,132L224.9,134.8L219.2,137.2L219.2,143.8L217.3,149.8L213.1,152.2L211.7,159.6L211.7,166.1L216.4,168.2L228.3,167.6L239.6,174.1L246.3,175.5L248.2,168.9L250.1,182.3L248.6,198.2L242,225.3L242,229.2L235.8,261.9L233.5,287.5L214.5,323L205,332.6L206.4,336.1L201.7,344.2L185.6,359L174.7,366.7L161.9,380.1L151.9,397.4L141.5,419.2L132,428L123,430L117.8,428L120.6,415.1L127.7,400.9L129.1,390.8L125.3,387.6L110.6,384.8L107.8,381.2L99.3,381.6L95.9,386.9L91.7,383.4L90.7,376.5L82.2,371.1L80.8,366.7L76,368.4L68.9,358.4L65.6,359.6L60.4,352.7L57,351.1L52.3,342.9L43.3,339.2L46.1,318.6L40.4,314.3L40,310.2L46.6,300.6L50.9,295.9L53.3,286.9L59.4,282Z"
+NJ_LINES = "M60.4,352.7L59.4,340.5L65.6,339.9L82.7,322.4L103,339.8L104,324.9L105.9,320.7L115.9,329.9L132.9,345.5L132.5,362.5L129.6,365.2L127.7,377.8L124.4,379.6L125.3,387.6M88.8,144.1L94.5,137.7L99.7,135.7L111.6,126.2L118.2,123.3L128.7,109.8L137.2,117.8L150.5,121.8L150,136.9L153.3,138.9L151.9,145.5L143.8,159.3L140.5,157.3L147.2,173.2L139.1,174.4L140,179.9L131,181.3L132.9,186.6L121.5,187.5M118.2,56.2L144.3,88.4L139.6,93.5L138.1,101.3L128.7,109.8M150.5,121.8L172.8,115.1L178.5,125.6L177,134.1L185.1,129.8L186.5,133.2L192.7,130.9L189.8,139.2L185.1,142.8L178.5,145.8L176.6,149.6L185.6,160.7L176.1,170.2L169,174.3L164.2,181.9L160,178.9L150.9,181.7L147.2,173.2M205,332.6L196,332.7L190.8,322.7L194.6,316.1L194.6,285.6L173.2,232.9L192.2,216.8L211.7,217.7L214,226.6L225.9,229.3L232,222.9L236.8,231.2L242,229.2M248.2,107.9L243.9,103.7L233,111.9L226.8,110.1L228.7,104.3L230.2,97.5L227.3,78.6L213.1,74.2L210.2,69.1L218.3,49.4M185.1,142.8L206,141.1L207.9,144L217.8,141.9L219.2,143.8M216.4,168.2L213.6,176.1L199.3,190.4L194.1,198.2L182.2,202.7L182.2,199.3L163.8,190.4L164.2,181.9M115.9,329.9L130.1,313.9L149.1,293.1L159,303.6L159,310L164.2,310.8L176.1,320.5L183.2,323.6L190.8,322.7M174.7,366.7L168.5,364.9L164.7,367.8L153.8,368.6L132.5,362.5M150.5,220.5L152.4,215.2L163.8,221.9L168.5,222.6L173.2,232.9M149.1,293.1L137.7,283L126.8,282.6L123,266.2L117.3,257.2L112.1,255.7L112.5,250.1L105.9,248M226.8,110.1L224,116.9L230.2,117.9L231.1,124.7L228.3,129.6L218.3,126.8L216.9,123.9L208.3,121.4L203.1,122.3L197,118.2L197.4,108.9L201.7,105.3L203.1,88.8L210.2,90.8L228.7,104.3M182.2,202.7L174.2,209.1L171.8,213.7L164.7,215L168.5,222.6M224.9,134.8L228.3,129.6M197.4,37L179.9,57.7L161.4,79.1L160,86.6L152.4,90.5L149.5,86.6L144.3,88.4M185.1,129.8L197,118.2M179.9,57.7L179.9,65.4L187,63.3L194.6,70.6L206.4,72.9L209.3,77.4L210.2,90.8M130.1,313.9L121.5,298.4L115.9,297.1L102.1,278.5L103,274L95.5,265.7M59.4,282L64.2,293.7L70.8,299.9L87.4,303.9L105.9,320.7"
+NJ_PINS = [(165.7, 147.1, 1), (223.4, 119.1, 1), (236, 120.3, 0), (223.4, 87.5, 1), (182.6, 108.3, 1), (186.5, 162.4, 1), (146.2, 209.1, 1), (159.1, 184.8, 1), (220, 254.7, 1), (209.9, 201.6, 1), (110, 257.9, 1), (240.5, 92.7, 1), (132.6, 157.9, 1), (190.2, 355.8, 1), (110.6, 334.9, 1), (191.7, 156.7, 1), (237.7, 186.5, 1), (161.8, 66.7, 1), (98.2, 259.3, 0), (126.4, 428.8, 0)]  # (x, y, can show a search)
+
+def nj_map():
+    pins = []
+    for i, (x, y, c) in enumerate(NJ_PINS):
+        home = " is-home" if i == 0 else ""
+        chip = " data-chip" if c else ""
+        pins.append(f'<g class="nj-pin{home}" data-x="{x}" data-y="{y}"{chip} style="--d:{i * 0.055:.2f}s" transform="translate({x} {y})"><g><circle class="ring" r="3.6"/><circle class="dot" r="3.6"/></g></g>')
+    return f"""<div class="njmap" data-njmap aria-hidden="true">
+  <svg viewBox="0 0 300 440" role="presentation" focusable="false">
+    <g class="nj-zoom">
+      <path class="nj-land" d="{NJ_LAND}"/>
+      <path class="nj-lines" d="{NJ_LINES}"/>
+      <g class="nj-pins">{"".join(pins)}</g>
+    </g>
+  </svg>
+  <div class="nj-chips"></div>
+</div>"""
