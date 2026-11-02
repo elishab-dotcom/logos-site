@@ -124,6 +124,6 @@ def build():
 """
     # v1.7: latest posts (only appears once Michael has published one)
     html += blog.strip(_p.BLOG_POSTS, "From the blog.", "Plain-English advice from Michael on getting found on Google and getting the call.", "home-blog", limit=2)
-    html += closing("Your customers are already searching.", f"Find out what they see. Free SEO audit, reviewed by Michael within 48 hours.", "home-closing")
+    html += closing("Your customers are already searching.", f"Find out what they see. Free SEO audit, reviewed by Michael within 48 hours.", "home-closing", nj_map())
     html += footer()
     return html
