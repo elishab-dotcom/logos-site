@@ -26,7 +26,7 @@ BOOKING_URL = _hh.escape(_BOOK, quote=True) if BOOKING_EXTERNAL else "contact.ht
 # load it with <script src="assets/js/tracking.js" defer>, and set TRACKING_ON = True below to allow their domains.
 import hashlib as _h, base64 as _b
 # Bump on every release: assets are cached for a year, so a new ?v= makes returning visitors get the new CSS/JS
-ASSET_VER = "1.8"
+ASSET_VER = "1.8.1"
 JS_FLAG = 'document.documentElement.classList.add("js")'
 _JS_FLAG_HASH = "sha256-" + _b.b64encode(_h.sha256(JS_FLAG.encode()).digest()).decode()
 TRACKING_ON = False
