@@ -87,8 +87,12 @@
             setTimeout(tick, ch === " " ? 110 : 45 + Math.random() * 40);
           } else {
             setTimeout(function () { phone.classList.add("is-results"); }, 250);
-            setTimeout(function () { phone.classList.add("is-you"); }, 950);
-            setTimeout(function () { phone.classList.add("is-done"); }, 1300);
+            if (phone.__climb) { // v1.8: climb to #1 first (defined in the v1.8 block below)
+              setTimeout(function () { phone.__climb(function () { phone.classList.add("is-you"); setTimeout(function () { phone.classList.add("is-done"); }, 350); }); }, 1400);
+            } else {
+              setTimeout(function () { phone.classList.add("is-you"); }, 950);
+              setTimeout(function () { phone.classList.add("is-done"); }, 1300);
+            }
           }
         };
         setTimeout(tick, 500);
@@ -293,89 +297,80 @@
   }
 })();
 
-/* ---------- v1.8: two payoffs ----------
-   1) Hero: after "Your business" lands at #1, the Call button gets tapped and the phone starts calling you.
-   2) Home audit card: after it scores 41, the "Fix first" items flip to Fixed and the score climbs.
-   Both play once. Skipped entirely under reduced motion (the page keeps its v1.7 still state). */
+/* ---------- v1.8 preview: ranking climb (hero) + New Jersey map (home closing) ----------
+   Climb: "Your business" starts at #4 and passes the other listings to #1 (the hero code above calls phone.__climb).
+   Map: starts zoomed in on one pin, pulls out to the whole state, pins pop up, then real searches appear around NJ.
+   Under reduced motion neither runs: the hero shows the finished result and the map shows every pin. */
 (function () {
   "use strict";
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 1) Hero call */
+  /* 1) Ranking climb */
   var phone = document.querySelector(".phone[data-animate]");
-  var screen = phone && phone.querySelector(".phone-screen");
-  var callBtn = phone && phone.querySelector(".plist .you .call");
-  if (phone && screen && callBtn) {
-    var bn = document.createElement("div");
-    bn.className = "incall";
-    bn.setAttribute("aria-hidden", "true");
-    bn.innerHTML =
-      '<span class="ic-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>' +
-      '<span class="ic-t"><b>Your business</b><small class="ic-s">Calling<i>.</i><i>.</i><i>.</i></small></span>' +
-      '<span class="ic-time"></span>';
-    screen.appendChild(bn);
-    var started = false;
-    var go = function () {
-      if (started) return; started = true;
-      setTimeout(function () { callBtn.classList.add("is-tap"); }, 700);
-      setTimeout(function () { phone.classList.add("is-calling"); }, 1150);
-      setTimeout(function () {
-        phone.classList.add("is-connected");
-        var s = bn.querySelector(".ic-s"), t = bn.querySelector(".ic-time"), sec = 0;
-        if (s) s.textContent = "Connected";
-        var tick = function () {
-          if (t) t.textContent = "0:0" + sec;
-          if (sec++ < 4) setTimeout(tick, 1000);
-        };
-        tick();
-      }, 3300);
+  var list = phone && phone.querySelector(".plist");
+  var you = list && list.querySelector(".you");
+  if (!reduce && phone && list && you) {
+    var others = list.querySelectorAll("li:not(.you)");
+    if (others.length) list.appendChild(others[others.length - 1].cloneNode(true));
+    list.appendChild(you); // starts last
+    phone.classList.add("climb");
+    phone.__climb = function (done) {
+      var step = function () {
+        var prev = you.previousElementSibling;
+        if (!prev) {
+          setTimeout(function () { you.style.transition = ""; list.querySelectorAll("li").forEach(function (li) { li.style.transition = ""; }); }, 450);
+          done(); return;
+        }
+        var a = you.getBoundingClientRect().top, b = prev.getBoundingClientRect().top;
+        list.insertBefore(you, prev);
+        var pairs = [[you, a - you.getBoundingClientRect().top], [prev, b - prev.getBoundingClientRect().top]];
+        pairs.forEach(function (p) { p[0].style.transition = "none"; p[0].style.transform = "translateY(" + p[1] + "px)"; });
+        void list.offsetHeight;
+        pairs.forEach(function (p) { p[0].style.transition = "transform .45s cubic-bezier(.2,.8,.2,1)"; p[0].style.transform = ""; });
+        setTimeout(step, 650);
+      };
+      step();
     };
-    if (phone.classList.contains("is-done")) go();
-    else if ("MutationObserver" in window) {
-      var mo = new MutationObserver(function () { if (phone.classList.contains("is-done")) { mo.disconnect(); go(); } });
-      mo.observe(phone, { attributes: true, attributeFilter: ["class"] });
-    }
   }
 
-  /* 2) Home audit card climbs (home only: the card inside the navy audit band) */
-  var rep = document.querySelector(".audit-band .report");
-  var sc = rep && rep.querySelector(".score");
-  if (rep && sc && "IntersectionObserver" in window) {
-    var FROM = 41, TO = 84, done = false;
-    // new text for the three "Fix first" rows, in order: rankings, Maps listing, site speed
-    var AFTER = ["Top 3 for “water heater repair somerville”", "Hours and service categories complete", "Loads fast; images compressed"];
-    var climb = function () {
-      if (done) return; done = true;
-      var chips = rep.querySelectorAll(".r-s.warn");
-      var sub = rep.querySelector(".report-head span");
-      var n = sc.querySelector(".sc-n");
-      setTimeout(function () {
-        if (sub) { sub.classList.add("is-swap"); setTimeout(function () { sub.textContent = "90 days later"; sub.classList.remove("is-swap"); }, 220); }
-        chips.forEach(function (c, i) {
-          setTimeout(function () {
-            c.classList.remove("warn"); c.classList.add("ok", "is-flip"); c.textContent = "Fixed";
-            var v = c.parentNode.querySelector(".r-v");
-            if (v && AFTER[i]) { v.classList.add("is-swap"); setTimeout(function () { v.textContent = AFTER[i]; v.classList.remove("is-swap"); }, 200); }
-          }, 300 + i * 380);
-        });
-        setTimeout(function () {
-          sc.classList.add("is-up");
-          sc.style.setProperty("--pct", (TO / 100).toString());
-          if (!n) return;
-          var t0 = null, dur = 1400;
-          var step = function (ts) {
-            if (!t0) t0 = ts;
-            var k = Math.min(1, (ts - t0) / dur); k = 1 - Math.pow(1 - k, 3);
-            n.textContent = Math.round(FROM + (TO - FROM) * k);
-            if (k < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }, 300 + chips.length * 380);
-      }, 2600); // let the first 0 -> 41 count finish and sit for a beat
-    };
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= 0.45) { io.disconnect(); climb(); } });
-    }, { threshold: [0.45] });
-    io.observe(rep);
-  }
+  /* 2) New Jersey map */
+  var map = document.querySelector("[data-njmap]");
+  if (!map || reduce || !("IntersectionObserver" in window)) return;
+  map.classList.add("js-on");
+  var pins = [].slice.call(map.querySelectorAll(".nj-pin[data-chip]"));
+  var box = map.querySelector(".nj-chips");
+  var Q = ["plumber near me", "dentist open now", "divorce lawyer near me", "roof repair", "emergency HVAC repair", "personal injury lawyer", "electrician near me", "family dentist", "water heater repair", "estate planning attorney"];
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+  var started = false, visible = false, timer = null, qi = 0, last = -1;
+  var chip = function () {
+    if (!visible) { timer = null; return; }
+    var i; do { i = Math.floor(Math.random() * pins.length); } while (pins.length > 1 && i === last);
+    last = i;
+    var pin = pins[i], W = map.clientWidth, H = map.clientHeight;
+    var px = +pin.getAttribute("data-x") / 300 * W, py = +pin.getAttribute("data-y") / 440 * H;
+    var c = document.createElement("span");
+    c.className = "nj-chip";
+    c.innerHTML = ICON + "<span></span>";
+    c.lastChild.textContent = Q[qi++ % Q.length];
+    box.appendChild(c);
+    var cw = c.offsetWidth;
+    c.style.left = Math.max(2, Math.min(W - cw - 2, px - cw / 2)) + "px";
+    c.style.top = (py - 9) + "px";
+    pin.classList.add("is-hot");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add("is-on"); }); });
+    setTimeout(function () { c.classList.remove("is-on"); pin.classList.remove("is-hot"); setTimeout(function () { c.remove(); }, 400); }, 1900);
+    timer = setTimeout(chip, 2100);
+  };
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      visible = e.isIntersecting;
+      if (!visible) return;
+      if (!started) {
+        started = true;
+        setTimeout(function () { map.classList.add("is-out"); }, 600);
+        setTimeout(function () { map.classList.add("is-pins"); }, 1900);
+        setTimeout(function () { if (visible && !timer) chip(); }, 3100);
+      } else if (!timer && map.classList.contains("is-pins")) chip();
+    });
+  }, { threshold: 0.35 }).observe(map);
 })();
