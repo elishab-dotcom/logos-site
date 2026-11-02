@@ -2,7 +2,7 @@ from partials import *
 
 def build_about():
     title = "About Logos Digital Agency | Michael Lopez, Founder | NJ"
-    desc = "Logos Digital Agency is a New Jersey marketing agency run by its founder, Michael Lopez. One strategy for SEO, content and Meta Ads — no silos, no overhead."
+    desc = "Logos Digital Agency is a New Jersey marketing agency run by founder Michael Lopez. One strategy for SEO, content and Meta Ads — no silos, no overhead."
     person = ld({"@context": "https://schema.org", "@type": "Person", "name": "Michael Lopez", "jobTitle": "Founder",
                  "worksFor": {"@id": SITE + "/#org"}, "url": SITE + "/about.html", "image": SITE + "/assets/img/michael-lopez-800.webp",
                  "telephone": "+1-908-809-2052", "email": EMAIL})
@@ -75,7 +75,7 @@ def build_about():
 
 
 def build_serve():
-    title = "Who We Serve: NJ Home Services, Law Firms & Practices | Logos"
+    title = "NJ Home Services, Law Firms & Practices We Serve | Logos"
     desc = "Logos works with New Jersey home service companies, law firms, dental and medical practices and local businesses whose customers search before they call."
     html = head(title, desc, "who-we-serve.html") + header("who-we-serve.html")
     def industry(anchor, name, query, lede, body, fits, note):
