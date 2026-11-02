@@ -31,7 +31,7 @@ FAQ_ALL = [
 ]
 
 def build_audit():
-    title = "Free SEO Audit for NJ Businesses, Reviewed in 48 Hours | Logos"
+    title = "Free SEO Audit for NJ Businesses in 48 Hours | Logos"
     desc = "Request a free SEO audit of your New Jersey business website. Michael reviews your rankings, Maps listing, AI visibility and site speed within 48 hours."
     html = head(title, desc, "free-audit.html") + header("free-audit.html")
     html += f"""
@@ -155,8 +155,8 @@ def build_contact():
     return html
 
 def build_faq():
-    title = "FAQ: SEO, Content & Meta Ads Questions | Logos Digital Agency"
-    desc = "Straight answers about working with Logos Digital Agency: how long SEO takes, what the free audit includes, pricing, AI-assisted work, and who you’ll work with."
+    title = "FAQ: SEO, Content & Meta Ads | Logos Digital Agency"
+    desc = "Straight answers about working with Logos: how long SEO takes, what the free audit includes, pricing, AI-assisted work, and who you’ll work with."
     faq_ld = ld({"@context": "https://schema.org", "@type": "FAQPage",
                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": __import__('re').sub('<[^>]+>', '', a)}} for q, a in FAQ_ALL]})
     html = head(title, desc, "faq.html", faq_ld) + header("faq.html")
