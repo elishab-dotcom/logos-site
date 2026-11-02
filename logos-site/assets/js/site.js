@@ -292,3 +292,90 @@
     });
   }
 })();
+
+/* ---------- v1.8: two payoffs ----------
+   1) Hero: after "Your business" lands at #1, the Call button gets tapped and the phone starts calling you.
+   2) Home audit card: after it scores 41, the "Fix first" items flip to Fixed and the score climbs.
+   Both play once. Skipped entirely under reduced motion (the page keeps its v1.7 still state). */
+(function () {
+  "use strict";
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  /* 1) Hero call */
+  var phone = document.querySelector(".phone[data-animate]");
+  var screen = phone && phone.querySelector(".phone-screen");
+  var callBtn = phone && phone.querySelector(".plist .you .call");
+  if (phone && screen && callBtn) {
+    var bn = document.createElement("div");
+    bn.className = "incall";
+    bn.setAttribute("aria-hidden", "true");
+    bn.innerHTML =
+      '<span class="ic-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>' +
+      '<span class="ic-t"><b>Your business</b><small class="ic-s">Calling<i>.</i><i>.</i><i>.</i></small></span>' +
+      '<span class="ic-time"></span>';
+    screen.appendChild(bn);
+    var started = false;
+    var go = function () {
+      if (started) return; started = true;
+      setTimeout(function () { callBtn.classList.add("is-tap"); }, 700);
+      setTimeout(function () { phone.classList.add("is-calling"); }, 1150);
+      setTimeout(function () {
+        phone.classList.add("is-connected");
+        var s = bn.querySelector(".ic-s"), t = bn.querySelector(".ic-time"), sec = 0;
+        if (s) s.textContent = "Connected";
+        var tick = function () {
+          if (t) t.textContent = "0:0" + sec;
+          if (sec++ < 4) setTimeout(tick, 1000);
+        };
+        tick();
+      }, 3300);
+    };
+    if (phone.classList.contains("is-done")) go();
+    else if ("MutationObserver" in window) {
+      var mo = new MutationObserver(function () { if (phone.classList.contains("is-done")) { mo.disconnect(); go(); } });
+      mo.observe(phone, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
+  /* 2) Home audit card climbs (home only: the card inside the navy audit band) */
+  var rep = document.querySelector(".audit-band .report");
+  var sc = rep && rep.querySelector(".score");
+  if (rep && sc && "IntersectionObserver" in window) {
+    var FROM = 41, TO = 84, done = false;
+    // new text for the three "Fix first" rows, in order: rankings, Maps listing, site speed
+    var AFTER = ["Top 3 for “water heater repair somerville”", "Hours and service categories complete", "Loads fast; images compressed"];
+    var climb = function () {
+      if (done) return; done = true;
+      var chips = rep.querySelectorAll(".r-s.warn");
+      var sub = rep.querySelector(".report-head span");
+      var n = sc.querySelector(".sc-n");
+      setTimeout(function () {
+        if (sub) { sub.classList.add("is-swap"); setTimeout(function () { sub.textContent = "90 days later"; sub.classList.remove("is-swap"); }, 220); }
+        chips.forEach(function (c, i) {
+          setTimeout(function () {
+            c.classList.remove("warn"); c.classList.add("ok", "is-flip"); c.textContent = "Fixed";
+            var v = c.parentNode.querySelector(".r-v");
+            if (v && AFTER[i]) { v.classList.add("is-swap"); setTimeout(function () { v.textContent = AFTER[i]; v.classList.remove("is-swap"); }, 200); }
+          }, 300 + i * 380);
+        });
+        setTimeout(function () {
+          sc.classList.add("is-up");
+          sc.style.setProperty("--pct", (TO / 100).toString());
+          if (!n) return;
+          var t0 = null, dur = 1400;
+          var step = function (ts) {
+            if (!t0) t0 = ts;
+            var k = Math.min(1, (ts - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+            n.textContent = Math.round(FROM + (TO - FROM) * k);
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }, 300 + chips.length * 380);
+      }, 2600); // let the first 0 -> 41 count finish and sit for a beat
+    };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= 0.45) { io.disconnect(); climb(); } });
+    }, { threshold: [0.45] });
+    io.observe(rep);
+  }
+})();
