@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 title: 7 things to check on your Google Business Profile this week
 description: Your Google Business Profile is often the first thing a nearby customer sees. Seven quick checks that help you show up on the map — and get the call.
 category: SEO
