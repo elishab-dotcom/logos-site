@@ -372,5 +372,5 @@
         setTimeout(function () { if (visible && !timer) chip(); }, 3100);
       } else if (!timer && map.classList.contains("is-pins")) chip();
     });
-  }, { threshold: 0.35 }).observe(map);
+  }, { threshold: 0.6 }).observe(map); // wait until most of the map is on screen (phones)
 })();
