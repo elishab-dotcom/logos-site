@@ -374,3 +374,19 @@
     });
   }, { threshold: 0.6 }).observe(map); // wait until most of the map is on screen (phones)
 })();
+
+/* ---------- v1.8.2: always open at the top ----------
+   On refresh, phones restored the old scroll spot while the hero was still animating,
+   so the page opened mid-way (on the search phone). Start at the top unless the link
+   points to a #section, and never move the page once the visitor has touched it. */
+(function () {
+  "use strict";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) return;
+  var moved = false;
+  ["touchstart", "wheel", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true });
+  });
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function () { if (!moved) window.scrollTo(0, 0); });
+})();
