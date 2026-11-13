@@ -1,11 +1,14 @@
 ---
-published: true
+published: false
 title: 7 things to check on your Google Business Profile this week
 description: Your Google Business Profile is often the first thing a nearby customer sees. Seven quick checks that help you show up on the map — and get the call.
 category: SEO
-query: google business profile tips
 date: 2026-10-20
+query: google business profile tips
+cover: ''
+cover_alt: ''
 ---
+
 When someone nearby searches for a plumber, a dentist or a lawyer, Google usually shows a map with three businesses before it shows a single website. Those three listings come from Google Business Profiles. If yours is incomplete or out of date, you're handing calls to the business down the road.
 
 Most of the fixes below take a few minutes. Sign in at business.google.com, open your profile, and go down the list.
