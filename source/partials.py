@@ -26,7 +26,7 @@ BOOKING_URL = _hh.escape(_BOOK, quote=True) if BOOKING_EXTERNAL else "contact.ht
 # load it with <script src="assets/js/tracking.js" defer>, and set TRACKING_ON = True below to allow their domains.
 import hashlib as _h, base64 as _b
 # Bump on every release: assets are cached for a year, so a new ?v= makes returning visitors get the new CSS/JS
-ASSET_VER = "1.8.2"
+ASSET_VER = "1.9"
 JS_FLAG = 'document.documentElement.classList.add("js")'
 _JS_FLAG_HASH = "sha256-" + _b.b64encode(_h.sha256(JS_FLAG.encode()).digest()).decode()
 TRACKING_ON = False
@@ -111,6 +111,10 @@ def header(current=""):
     svc_open = current in ("services.html","seo.html","content-marketing.html","meta-ads.html","free-audit.html")
     blog_li = f'<li><a href="blog/index.html"{cur("blog")}>Blog</a></li>' if BLOG_ON else ""
     blog_m = '<li><a href="blog/index.html">Blog</a></li>' if BLOG_ON else ""
+    from page_industries import INDUSTRIES, INDUSTRY_PAGES  # v1.9: one page per industry
+    serve_open = current == "who-we-serve.html" or current in INDUSTRY_PAGES
+    serve_items = "\n            ".join(f'<li><a href="{i["slug"]}.html"{cur(i["slug"] + ".html")}>{i["name"]} <span>{i["sub"]}</span></a></li>' for i in INDUSTRIES)
+    serve_m = "\n      ".join(f'<li><a href="{i["slug"]}.html">{i["name"]}</a></li>' for i in INDUSTRIES) + '\n      <li><a href="who-we-serve.html">All industries</a></li>'
     return f"""
 <header class="header">
   <div class="wrap">
@@ -130,12 +134,10 @@ def header(current=""):
           </ul>
         </li>
         <li>
-          <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-serve"{' class="is-current"' if current=='who-we-serve.html' else ''}>Who we serve {ICONS['chevron']}</button>
-          <ul class="menu" id="menu-serve" data-open="false">
-            <li><a href="who-we-serve.html#home-services">Home services <span>Plumbers, HVAC, roofers, electricians</span></a></li>
-            <li><a href="who-we-serve.html#law-firms">Law firms <span>Local practices that run on referrals and search</span></a></li>
-            <li><a href="who-we-serve.html#dental-medical">Dental &amp; medical <span>Practices that need new patients</span></a></li>
-            <li><a href="who-we-serve.html#local-businesses">Local service businesses <span>Anyone customers search for before calling</span></a></li>
+          <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-serve"{' class="is-current"' if serve_open else ''}>Who we serve {ICONS['chevron']}</button>
+          <ul class="menu menu-serve" id="menu-serve" data-open="false">
+            {serve_items}
+            <li class="menu-cta menu-all"><a href="who-we-serve.html">All industries <span>See everyone Logos works with</span></a></li>
           </ul>
         </li>
         <li><a href="about.html"{cur('about.html')}>About</a></li>
@@ -164,10 +166,7 @@ def header(current=""):
   <div class="group">
     <p class="group-title">Who we serve</p>
     <ul>
-      <li><a href="who-we-serve.html#home-services">Home services</a></li>
-      <li><a href="who-we-serve.html#law-firms">Law firms</a></li>
-      <li><a href="who-we-serve.html#dental-medical">Dental &amp; medical</a></li>
-      <li><a href="who-we-serve.html#local-businesses">Local service businesses</a></li>
+      {serve_m}
     </ul>
   </div>
   <div class="group">
@@ -292,7 +291,7 @@ def footer():
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="assets/img/logo-stacked-light@2x.png" width="74" height="52" alt="Logos Digital Agency" loading="lazy">
-        <p>SEO, content and Meta Ads for small businesses across New Jersey — one strategy, run by the founder.</p>
+        <p>SEO, content and Meta Ads for businesses across New Jersey — one strategy, run by the founder.</p>
       </div>
       <div>
         <h4>Services</h4>
@@ -318,7 +317,7 @@ def footer():
         <ul>
           <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li>Serving small businesses throughout New Jersey</li>
+          <li>Serving businesses throughout New Jersey</li>
         </ul>
       </div>
     </div>
@@ -354,7 +353,7 @@ ORG = {
   "image": SITE + "/assets/img/og-image.png",
   "telephone": "+1-908-809-2052",
   "email": EMAIL,
-  "description": "SEO, content marketing and Meta Ads management for small and local businesses in New Jersey. Free SEO audit reviewed within 48 hours.",
+  "description": "SEO, content marketing and Meta Ads management for businesses in New Jersey. Free SEO audit reviewed within 48 hours.",
   "areaServed": {"@type": "State", "name": "New Jersey"},
   "address": {"@type": "PostalAddress", "addressRegion": "NJ", "addressCountry": "US"},
   "founder": {"@type": "Person", "name": "Michael Lopez", "jobTitle": "Founder"},

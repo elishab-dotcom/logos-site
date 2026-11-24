@@ -11,7 +11,7 @@ def faq_list(items):
 
 
 def build():
-    title = "SEO & Digital Marketing for NJ Small Businesses | Logos"
+    title = "SEO & Digital Marketing for NJ Businesses | Logos"
     desc = "Free SEO audit for your New Jersey business, reviewed within 48 hours. SEO, content and Meta Ads under one strategy, run by founder Michael Lopez."
     html = head(title, desc, "index.html", ld(ORG))
     html += header("index.html")

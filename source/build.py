@@ -14,7 +14,7 @@ import blog
 POSTS = blog.load()
 partials.BLOG_POSTS[:] = POSTS
 partials.BLOG_ON = bool(POSTS)
-import page_home, page_services, page_about, page_misc, titlecase
+import page_home, page_services, page_about, page_misc, page_industries, titlecase
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get("OUT") or os.path.join(ROOT, "logos-site")
@@ -26,6 +26,7 @@ PAGES = {
     "meta-ads.html": page_services.build_meta,
     "about.html": page_about.build_about,
     "who-we-serve.html": page_about.build_serve,
+    **page_industries.builders(),   # v1.9: plumbers.html, hvac.html, ... (one page per industry)
     "free-audit.html": page_misc.build_audit,
     "contact.html": page_misc.build_contact,
     "faq.html": page_misc.build_faq,
@@ -98,6 +99,38 @@ NETLIFY_RULES = '''
 [[redirects]]
   from = "/who-we-serve"
   to = "/who-we-serve.html"
+  status = 200
+[[redirects]]
+  from = "/plumbers"
+  to = "/plumbers.html"
+  status = 200
+[[redirects]]
+  from = "/hvac"
+  to = "/hvac.html"
+  status = 200
+[[redirects]]
+  from = "/roofers"
+  to = "/roofers.html"
+  status = 200
+[[redirects]]
+  from = "/electricians"
+  to = "/electricians.html"
+  status = 200
+[[redirects]]
+  from = "/law-firms"
+  to = "/law-firms.html"
+  status = 200
+[[redirects]]
+  from = "/dentists"
+  to = "/dentists.html"
+  status = 200
+[[redirects]]
+  from = "/medical-practices"
+  to = "/medical-practices.html"
+  status = 200
+[[redirects]]
+  from = "/local-service-businesses"
+  to = "/local-service-businesses.html"
   status = 200
 [[redirects]]
   from = "/free-audit"

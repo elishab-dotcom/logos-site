@@ -35,6 +35,38 @@
   to = "/who-we-serve.html"
   status = 200
 [[redirects]]
+  from = "/plumbers"
+  to = "/plumbers.html"
+  status = 200
+[[redirects]]
+  from = "/hvac"
+  to = "/hvac.html"
+  status = 200
+[[redirects]]
+  from = "/roofers"
+  to = "/roofers.html"
+  status = 200
+[[redirects]]
+  from = "/electricians"
+  to = "/electricians.html"
+  status = 200
+[[redirects]]
+  from = "/law-firms"
+  to = "/law-firms.html"
+  status = 200
+[[redirects]]
+  from = "/dentists"
+  to = "/dentists.html"
+  status = 200
+[[redirects]]
+  from = "/medical-practices"
+  to = "/medical-practices.html"
+  status = 200
+[[redirects]]
+  from = "/local-service-businesses"
+  to = "/local-service-businesses.html"
+  status = 200
+[[redirects]]
   from = "/free-audit"
   to = "/free-audit.html"
   status = 200

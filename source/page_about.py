@@ -26,7 +26,7 @@ def build_about():
     </div>
     <div>
       <h2>Michael Lopez, founder.</h2>
-      <p class="lede">Most small businesses end up with disconnected marketing — an agency on the ads, a freelancer on the blog, and nobody making sure any of it points the same way. I started Logos to fix that.</p>
+      <p class="lede">Most businesses end up with disconnected marketing — an agency on the ads, a freelancer on the blog, and nobody making sure any of it points the same way. I started Logos to fix that.</p>
       <p>I do the strategy, I review every deliverable, and I’m the one who picks up when you call. You get one plan, one point of contact and reports you can read without a glossary.</p>
       <div class="actions" style="margin-top:var(--s3)">
         <a class="btn btn-blue" href="tel:{PHONE_TEL}">{ICONS['phone']} Call {PHONE}</a>
@@ -60,7 +60,7 @@ def build_about():
   <div class="wrap cols-2">
     <div>
       <h2>Who it’s for.</h2>
-      <p class="lede">Small and local businesses throughout New Jersey — service companies, professional practices and growing businesses that need marketing to actually do something.</p>
+      <p class="lede">Businesses throughout New Jersey — service companies, professional practices and growing businesses that need marketing to actually do something.</p>
       <a class="btn btn-outline" href="who-we-serve.html">Who we serve</a>
     </div>
     <div>
@@ -75,21 +75,12 @@ def build_about():
 
 
 def build_serve():
+    # v1.9: overview page — each industry now has its own page (see page_industries.py)
+    from page_industries import INDUSTRIES
     title = "NJ Home Services, Law Firms & Practices We Serve | Logos"
-    desc = "Logos works with New Jersey home service companies, law firms, dental and medical practices and local businesses whose customers search before they call."
+    desc = "Logos works with New Jersey plumbers, HVAC companies, roofers, electricians, law firms, dental and medical practices and local service businesses."
     html = head(title, desc, "who-we-serve.html") + header("who-we-serve.html")
-    def industry(anchor, name, query, lede, body, fits, note):
-        chips = "".join(f"<span>{f}</span>" for f in fits)
-        return f"""
-<article class="industry" id="{anchor}">
-  {query_card(name, query, note, "free-audit.html")}
-  <div>
-    <h2>{name}</h2>
-    <p class="lede">{lede}</p>
-    <p>{body}</p>
-    <div class="fits">{chips}</div>
-  </div>
-</article>"""
+    cards = "".join(query_card(i["name"], i["query"], i["sub"] + f' <span class="q-more">See the page {ICONS["arrow"]}</span>', f'{i["slug"]}.html') for i in INDUSTRIES)
     html += f"""
 <section class="page-hero no-visual">
   <div class="wrap">
@@ -104,30 +95,25 @@ def build_serve():
 
 <section class="section">
   <div class="wrap">
-    {industry("home-services", "Home services", "water heater repair near me",
-      "Plumbers, HVAC companies, roofers, electricians and other contractors who need to show up the moment a homeowner has a problem.",
-      "Most of these searches happen on a phone and end in a call within minutes. Your Google Maps listing and a fast, clear website do most of the work; Meta Ads put seasonal offers in front of the right neighborhoods.",
-      ["Local SEO", "Google Maps", "Meta Ads"], "Typed on a phone, usually while the problem is happening")}
-    {industry("law-firms", "Law firms", "estate planning attorney nj",
-      "Local practices that run on trust, reputation and being found for the right kind of case.",
-      "Useful content builds authority before the first consultation. SEO puts you in front of people researching their situation, and carefully targeted ads can promote a seminar or consultation to local homeowners.",
-      ["SEO", "Content", "Meta Ads"], "Typed by someone already researching their situation")}
-    {industry("dental-medical", "Dental &amp; medical practices", "dentist open saturday edison nj",
-      "Dentists, medical offices and specialists who need a steady flow of new patients from the towns they serve.",
-      "Reviews, a complete Business Profile and pages that answer patient questions drive new-patient calls. Ads can promote a new-patient special to the local area.",
-      ["Local SEO", "Content", "Meta Ads"], "Often searched in the evening, after work")}
-    {industry("local-businesses", "Local service businesses", "auto detailing morristown",
-      "Any New Jersey business that serves a local customer base and needs more of the right people to find it online.",
-      "If your customers search before they call, the same plan applies: show up, earn trust, make the next step obvious — and measure what happened.",
-      ["SEO", "Content", "Meta Ads"], "The search that happens right before the call")}
-    {industry("new-businesses", "Just starting out", "bakery near me",
-      "New owners who want to look established from day one.",
-      "First impressions happen online now. Start with a professional website, a complete Google listing and a plan to get found. Michael helps you plan it, recommends web developers he trusts to build it at a fair price, and handles the marketing from there.",
-      ["Website plan", "Google Maps", "Local SEO"], "Your first customers will search before they visit")}
+    <div class="serve-grid">{cards}</div>
   </div>
 </section>
 
 <section class="section band-tint">
+  <div class="wrap">
+    <article class="industry" id="new-businesses">
+      {query_card("Just starting out", "bakery near me", "Your first customers will search before they visit", "free-audit.html")}
+      <div>
+        <h2>Just starting out</h2>
+        <p class="lede">New owners who want to look established from day one.</p>
+        <p>First impressions happen online now. Start with a professional website, a complete Google listing and a plan to get found. Michael helps you plan it, recommends web developers he trusts to build it at a fair price, and handles the marketing from there.</p>
+        <div class="fits"><span>Website plan</span><span>Google Maps</span><span>Local SEO</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap cols-2">
     <div>
       <h2>What our clients have in common.</h2>

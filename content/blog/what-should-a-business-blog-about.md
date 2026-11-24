@@ -1,12 +1,12 @@
 ---
 published: false
-title: What should a small business blog about? Start with the questions you answer on the phone
+title: What should a business blog about? Start with the questions you answer on the phone
 description: Stuck on what to write? The best blog topics for a local business are the questions customers already ask you every week. Here's how to turn them into posts.
 category: Content marketing
-query: what should a small business blog about
+query: what should a business blog about
 date: 2026-10-13
 ---
-Most small business owners have heard that a blog "helps with Google." Then they sit down to write one and get stuck on the very first question: what do I write about?
+Most business owners have heard that a blog "helps with Google." Then they sit down to write one and get stuck on the very first question: what do I write about?
 
 The answer is usually already in your inbox. The best topics for a local business blog are the questions customers ask you on the phone, in emails and on the job, every single week.
 
