@@ -136,3 +136,9 @@ Click-to-call everywhere the number appears · sticky mobile bar (Call · Free S
 - **Editor (/admin):** Sveltia CMS, fields in the order he needs them: Show on the website (off = draft), Title, Short summary, Topic, Post (bold/italic/link/H2/H3/lists/quote/image/table only), Publish date, then optional Search phrase, Cover photo + description. Photos are converted to WebP (max 1800px) in his browser before upload. Preview pane uses the site's fonts and colors.
 - **Header fix (all pages):** 1024–1279px showed "Who We Serve" and the phone number wrapping (already in v1.6). There the phone becomes an icon button and nav labels never wrap.
 - `ASSET_VER = "1.7"`. No overflow 360–1440 on all 17 pages, no console errors.
+
+## v1.9 (Nov 24 2026) — one page per industry
+- Michael asked for each "Who we serve" item to be its own page, and for no "small business" wording anywhere (he plans to grow past small clients).
+- `source/page_industries.py`: the `INDUSTRIES` list drives the 8 pages (plumbers, hvac, roofers, electricians, law-firms, dentists, medical-practices, local-service-businesses), the 2-column dropdown, the mobile menu and the overview cards. Copy is a starter — Michael will decide what each page says.
+- Page pattern: hero with a Maps-style result for that trade's search → "How Logos helps …" (4 items) → "Searches worth winning" (3 searches) → other industries chips → closing form (`source=<slug>-closing`).
+- who-we-serve.html is now an overview: industry cards + "Just starting out" + what clients have in common.

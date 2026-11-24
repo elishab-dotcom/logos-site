@@ -1330,9 +1330,17 @@ p, li { text-wrap: pretty; }
 .serve-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
 .serve-grid .query { padding: 22px 24px; }
 .serve-grid .q-label { font-family: var(--serif, inherit); font-size: 1.25rem; }
-.q-more { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; color: var(--blue); font-weight: 600; white-space: nowrap; }
+.q-more { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--blue); font-weight: 600; }
 .q-more svg { width: 16px; height: 16px; }
 .query-stack { display: grid; gap: 12px; }
 .page-hero .eyebrow a { color: inherit; text-decoration: none; }
 .page-hero .eyebrow a:hover { text-decoration: underline; }
 @media (max-width: 760px) { .serve-grid { grid-template-columns: minmax(0, 1fr); } }
+.other-ind { padding: 56px 0; border-top: 1px solid var(--rule); }
+.other-ind .h3 { margin-bottom: var(--s2); }
+.other-ind .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.other-ind .chips a { font-size: .9375rem; font-weight: 600; color: var(--blue); background: var(--tint); padding: 8px 14px; border-radius: 999px; text-decoration: none; }
+.other-ind .chips a:hover { background: var(--tint-2); }
+.other-ind .chips .chip-all { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--tint-2); }
+.other-ind .chips .chip-all svg { width: 16px; height: 16px; }
+@media (max-width: 640px) { .other-ind { padding: 40px 0; } }

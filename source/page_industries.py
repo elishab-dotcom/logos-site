@@ -3,10 +3,11 @@ Starter copy — Michael will decide what each page should finally say. Edit the
 from partials import *
 from page_services import included, cta_row
 
-# slug, menu label, menu sub-line, hero search, Maps-result title, Maps-result line, eyebrow noun,
+# slug, menu label, menu sub-line, meta description, hero search, Maps-result title, Maps-result line, eyebrow noun,
 # h1, lede, [(help heading, help text) x4], [searches x3], audit line
 INDUSTRIES = [
   dict(slug="plumbers", name="Plumbers", sub="Emergency calls, water heaters, drains",
+    desc="Local SEO, content and Meta Ads for New Jersey plumbers. Show up first on Google Maps when homeowners need a plumber. Free audit in 48 hours.",
     query="emergency plumber near me", r_title="Your Business — Plumbing &amp; Heating in Somerville, NJ",
     r_desc="Same-day water heater repair across Somerset County. Licensed &amp; insured.",
     h1="Get the call when a pipe bursts in your service area.",
@@ -17,6 +18,7 @@ INDUSTRIES = [
           ("Meta Ads by season and neighborhood", "Water heater and frozen-pipe offers in front of homeowners in your service area, right when they need them.")],
     searches=[("water heater repair near me", "Usually typed while the problem is happening"), ("drain cleaning somerville nj", "A homeowner comparing who’s close"), ("24 hour plumber edison", "Late at night, ready to call")]),
   dict(slug="hvac", name="HVAC", sub="Heating, cooling and maintenance plans",
+    desc="SEO, content and Meta Ads for New Jersey HVAC companies. Be the first call when the heat goes out or the AC quits. Free audit in 48 hours.",
     query="furnace repair near me", r_title="Your Business — Heating &amp; Cooling in Bridgewater, NJ",
     r_desc="Furnace, AC and heat pump service across central Jersey. Same-day appointments.",
     h1="Be the first call when the heat goes out.",
@@ -27,6 +29,7 @@ INDUSTRIES = [
           ("Tune-up and install campaigns", "Meta Ads for tune-up specials before the first heat wave and the first cold snap.")],
     searches=[("ac not cooling near me", "The first hot week of summer"), ("heat pump installation nj", "A homeowner planning a big purchase"), ("furnace not turning on", "Searched before they decide who to call")]),
   dict(slug="roofers", name="Roofers", sub="Repairs, replacements and storm damage",
+    desc="SEO, content and Meta Ads for New Jersey roofers. Earn trust before the estimate and show up when homeowners search. Free audit in 48 hours.",
     query="roof leak repair near me", r_title="Your Business — Roofing &amp; Gutters in Morristown, NJ",
     r_desc="Roof repair and replacement across Morris County. Free estimates, photos of every job.",
     h1="Show up when homeowners need a roofer they can trust.",
@@ -37,6 +40,7 @@ INDUSTRIES = [
           ("Meta Ads after storms and in the spring", "Put your name in front of the right neighborhoods when roofs are on people’s minds.")],
     searches=[("roof replacement cost nj", "Researching weeks before they call"), ("roofer near me", "Comparing reviews and photos"), ("storm damage roof repair", "Right after the storm")]),
   dict(slug="electricians", name="Electricians", sub="Panels, EV chargers, generators",
+    desc="SEO, content and Meta Ads for New Jersey electricians. Win searches for panel upgrades, EV chargers and generators. Free audit in 48 hours.",
     query="electrician near me", r_title="Your Business — Electrical Contractor in Princeton, NJ",
     r_desc="Panel upgrades, EV chargers and generators across Mercer County. Licensed &amp; insured.",
     h1="Get found for the electrical work you want more of.",
@@ -47,6 +51,7 @@ INDUSTRIES = [
           ("Meta Ads for generators and EV chargers", "Promote the installs you want more of to homeowners in your area.")],
     searches=[("ev charger installation nj", "A new EV owner planning ahead"), ("panel upgrade cost", "Researching before the quote"), ("generator installer near me", "Usually right after an outage")]),
   dict(slug="law-firms", name="Law Firms", sub="Practices that run on trust and referrals",
+    desc="SEO, content and Meta Ads for New Jersey law firms. Be found while clients research their situation. Free audit reviewed in 48 hours.",
     query="estate planning attorney nj", r_title="Your Firm — Estate Planning Attorneys in Red Bank, NJ",
     r_desc="Wills, trusts and estate administration for Monmouth County families. Free consultation.",
     h1="Be the firm people find while they research their situation.",
@@ -57,6 +62,7 @@ INDUSTRIES = [
           ("Seminar and consultation ads", "Carefully targeted Meta Ads that promote a seminar or consultation, written with attorney advertising rules in mind.")],
     searches=[("divorce lawyer morristown", "Someone comparing local firms"), ("how much does a will cost in nj", "Researching weeks before they call"), ("personal injury attorney near me", "Ready to talk to someone now")]),
   dict(slug="dentists", name="Dentists", sub="General, cosmetic and specialty practices",
+    desc="SEO, content and Meta Ads for New Jersey dental practices. Bring in new patients from the towns you serve. Free audit in 48 hours.",
     query="dentist open saturday edison nj", r_title="Your Practice — Family &amp; Cosmetic Dentistry in Edison, NJ",
     r_desc="New patients welcome. Saturday hours, most insurance accepted.",
     h1="Bring in new patients from the towns you serve.",
@@ -67,6 +73,7 @@ INDUSTRIES = [
           ("New-patient campaigns", "Meta Ads that promote a new-patient offer to families in your area.")],
     searches=[("emergency dentist near me", "Someone in pain, ready to book"), ("invisalign cost nj", "Researching a big decision"), ("kids dentist hoboken", "A parent comparing practices")]),
   dict(slug="medical-practices", name="Medical Practices", sub="Medical offices and specialists",
+    desc="SEO, content and Meta Ads for New Jersey medical practices and specialists. Help new patients find and choose you. Free audit in 48 hours.",
     query="primary care doctor accepting new patients", r_title="Your Practice — Primary Care in Westfield, NJ",
     r_desc="Accepting new patients. Same-week appointments, most insurance plans.",
     h1="Help new patients find your practice — and choose it.",
@@ -77,6 +84,7 @@ INDUSTRIES = [
           ("Ads for new services and locations", "Meta Ads for a new office, new provider or extended hours, within the platforms’ health advertising rules.")],
     searches=[("dermatologist near me", "Someone comparing who’s taking patients"), ("urgent care open now", "Needs to be seen today"), ("physical therapy westfield nj", "A referral checking you out")]),
   dict(slug="local-service-businesses", name="Local Service Businesses", sub="Anyone customers search for before calling",
+    desc="SEO, content and Meta Ads for New Jersey local service businesses. Get found, get trusted, get the call. Free audit in 48 hours.",
     query="auto detailing morristown", r_title="Your Business — Mobile Auto Detailing in Morristown, NJ",
     r_desc="We come to you. Interior, exterior and ceramic coating across Morris County.",
     h1="If your customers search before they call, we can help.",
@@ -108,10 +116,14 @@ def page_for(i):
     title = f"Marketing for New Jersey {plain} | Logos Digital Agency"
     if len(title) > 60:
         title = f"Marketing for NJ {plain} | Logos"
-    desc = (i['lede'][:150].rsplit(" ", 1)[0] + "…") if len(i['lede']) > 155 else i['lede']
+    desc = i['desc']
     sld = ld({"@context": "https://schema.org", "@type": "Service", "name": f"Digital marketing for {plain}",
               "description": desc, "url": f"{SITE}/{path}", "provider": {"@id": SITE + "/#org"},
               "areaServed": {"@type": "State", "name": "New Jersey"}, "audience": {"@type": "Audience", "audienceType": plain}})
+    sld += ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Who we serve", "item": f"{SITE}/who-we-serve.html"},
+        {"@type": "ListItem", "position": 2, "name": plain, "item": f"{SITE}/{path}"}]})
+    others = "".join(f'<a href="{o["slug"]}.html">{o["name"]}</a>' for o in INDUSTRIES if o is not i)
     html = head(title, desc, path, sld) + header(path)
     cards = "".join(f'<a class="query" href="free-audit.html"><span class="srch">{ICONS["search"]}<span class="srch-q">{q}</span></span><span class="q-note">{note}</span></a>' for q, note in i['searches'])
     html += f"""
@@ -144,6 +156,13 @@ def page_for(i):
       <p>A few of the searches your next customers are typing right now. The free audit shows where you stand on the ones that matter most to you.</p>
     </div>
     <div class="query-stack">{cards}</div>
+  </div>
+</section>
+
+<section class="section other-ind">
+  <div class="wrap">
+    <h2 class="h3">Other industries we serve</h2>
+    <div class="chips">{others}<a class="chip-all" href="who-we-serve.html">All industries {ICONS['arrow']}</a></div>
   </div>
 </section>
 """
