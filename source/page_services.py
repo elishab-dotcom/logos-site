@@ -22,7 +22,7 @@ def cta_row(primary="Get my free audit", secondary="Book a call"):
 # ---------------- Services overview ----------------
 def build_services():
     title = "Services: SEO, Content & Meta Ads for NJ Businesses | Logos"
-    desc = "SEO, content marketing and Meta Ads management for New Jersey small businesses — three services, one strategy. Start with a free SEO audit."
+    desc = "SEO, content marketing and Meta Ads management for New Jersey businesses — three services, one strategy. Start with a free SEO audit."
     html = head(title, desc, "services.html") + header("services.html")
     html += f"""
 <section class="page-hero no-visual">
@@ -71,7 +71,7 @@ def build_services():
   <div class="wrap split split-5-7 compare-split">
     <div class="section-head">
       <h2>Three vendors. Nobody steering.</h2>
-      <p>Most small businesses buy these from three people who never talk to each other. Logos runs all three as one plan.</p>
+      <p>Most businesses buy these from three people who never talk to each other. Logos runs all three as one plan.</p>
     </div>
     {vendors_compare()}
   </div>
@@ -107,7 +107,7 @@ def build_services():
 
 # ---------------- SEO ----------------
 def build_seo():
-    title = "SEO for New Jersey Small Businesses | Logos Digital Agency"
+    title = "SEO for New Jersey Businesses | Logos Digital Agency"
     desc = "Local SEO for New Jersey plumbers, contractors, law firms and practices: keyword research, audits, Google Business Profile and plain-English reporting."
     html = head(title, desc, "seo.html", service_ld("SEO", desc, "seo.html")) + header("seo.html")
     html += f"""
@@ -167,8 +167,8 @@ def build_seo():
 
 # ---------------- Content marketing ----------------
 def build_content():
-    title = "Content Marketing for NJ Small Businesses | Logos"
-    desc = "SEO blog posts, content planning, on-page optimization and publishing for New Jersey small businesses — content built around what your customers search."
+    title = "Content Marketing for NJ Businesses | Logos"
+    desc = "SEO blog posts, content planning, on-page optimization and publishing for New Jersey businesses — content built around what your customers search."
     html = head(title, desc, "content-marketing.html", service_ld("Content marketing", desc, "content-marketing.html")) + header("content-marketing.html")
     html += f"""
 <section class="page-hero">

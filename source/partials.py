@@ -354,7 +354,7 @@ ORG = {
   "image": SITE + "/assets/img/og-image.png",
   "telephone": "+1-908-809-2052",
   "email": EMAIL,
-  "description": "SEO, content marketing and Meta Ads management for small and local businesses in New Jersey. Free SEO audit reviewed within 48 hours.",
+  "description": "SEO, content marketing and Meta Ads management for businesses in New Jersey. Free SEO audit reviewed within 48 hours.",
   "areaServed": {"@type": "State", "name": "New Jersey"},
   "address": {"@type": "PostalAddress", "addressRegion": "NJ", "addressCountry": "US"},
   "founder": {"@type": "Person", "name": "Michael Lopez", "jobTitle": "Founder"},
