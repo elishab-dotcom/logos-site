@@ -26,7 +26,7 @@ WPM = 230               # reading speed for "x min read"
 AUTHOR_NAME = "Michael Lopez"
 AUTHOR_ROLE = "Founder, Logos Digital Agency"
 AUTHOR_PHOTO = "assets/img/michael-lopez-square-400.webp"
-AUTHOR_BIO = ("Michael is the founder of Logos Digital Agency. He runs SEO, content and Meta Ads for small "
+AUTHOR_BIO = ("Michael is the founder of Logos Digital Agency. He runs SEO, content and Meta Ads for "
               "businesses across New Jersey, and personally reviews every free audit.")
 
 esc = lambda s: html.escape(str(s if s is not None else ""), quote=True)
@@ -582,9 +582,9 @@ def build_post(p, posts, out):
 
 
 def build_index(posts, out):
-    title = "Blog: Plain-English Marketing Advice for NJ Small Businesses | Logos"
+    title = "Blog: Plain-English Marketing Advice for NJ Businesses | Logos"
     desc = ("Practical posts from Michael Lopez on local SEO, Google Maps, content and Meta Ads "
-            "for New Jersey small businesses.")
+            "for New Jersey businesses.")
     blog_ld = ld({
         "@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/#blog",
         "name": "Logos Digital Agency Blog", "url": SITE + "/blog/", "description": desc,
@@ -660,7 +660,7 @@ def _rss(posts):
   <title>Logos Digital Agency Blog</title>
   <link>{SITE}/blog/</link>
   <atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Plain-English marketing advice for New Jersey small businesses, from Michael Lopez.</description>
+  <description>Plain-English marketing advice for New Jersey businesses, from Michael Lopez.</description>
   <language>en-us</language>{items}
 </channel>
 </rss>
