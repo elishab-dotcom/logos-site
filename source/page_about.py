@@ -60,7 +60,7 @@ def build_about():
   <div class="wrap cols-2">
     <div>
       <h2>Who it’s for.</h2>
-      <p class="lede">Small and local businesses throughout New Jersey — service companies, professional practices and growing businesses that need marketing to actually do something.</p>
+      <p class="lede">Businesses throughout New Jersey — service companies, professional practices and growing businesses that need marketing to actually do something.</p>
       <a class="btn btn-outline" href="who-we-serve.html">Who we serve</a>
     </div>
     <div>
