@@ -292,7 +292,7 @@ def footer():
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="assets/img/logo-stacked-light@2x.png" width="74" height="52" alt="Logos Digital Agency" loading="lazy">
-        <p>SEO, content and Meta Ads for small businesses across New Jersey — one strategy, run by the founder.</p>
+        <p>SEO, content and Meta Ads for businesses across New Jersey — one strategy, run by the founder.</p>
       </div>
       <div>
         <h4>Services</h4>
@@ -318,7 +318,7 @@ def footer():
         <ul>
           <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li>Serving small businesses throughout New Jersey</li>
+          <li>Serving businesses throughout New Jersey</li>
         </ul>
       </div>
     </div>
