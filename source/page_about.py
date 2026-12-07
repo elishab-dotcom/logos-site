@@ -26,7 +26,7 @@ def build_about():
     </div>
     <div>
       <h2>Michael Lopez, founder.</h2>
-      <p class="lede">Most small businesses end up with disconnected marketing — an agency on the ads, a freelancer on the blog, and nobody making sure any of it points the same way. I started Logos to fix that.</p>
+      <p class="lede">Most businesses end up with disconnected marketing — an agency on the ads, a freelancer on the blog, and nobody making sure any of it points the same way. I started Logos to fix that.</p>
       <p>I do the strategy, I review every deliverable, and I’m the one who picks up when you call. You get one plan, one point of contact and reports you can read without a glossary.</p>
       <div class="actions" style="margin-top:var(--s3)">
         <a class="btn btn-blue" href="tel:{PHONE_TEL}">{ICONS['phone']} Call {PHONE}</a>
