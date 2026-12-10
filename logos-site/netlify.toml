@@ -13,8 +13,14 @@
   status = 200
 [[redirects]]
   from = "/content-marketing"
-  to = "/content-marketing.html"
-  status = 200
+  to = "/seo.html#content-marketing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/content-marketing.html"
+  to = "/seo.html#content-marketing"
+  status = 301
+  force = true
 [[redirects]]
   from = "/meta-ads"
   to = "/meta-ads.html"
