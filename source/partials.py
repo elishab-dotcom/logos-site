@@ -108,7 +108,7 @@ NAV_ITEMS = [
 
 def header(current=""):
     def cur(p): return ' aria-current="page"' if current == p else ""
-    svc_open = current in ("services.html","seo.html","content-marketing.html","meta-ads.html","free-audit.html")
+    svc_open = current in ("services.html","seo.html","meta-ads.html","free-audit.html")
     blog_li = f'<li><a href="blog/index.html"{cur("blog")}>Blog</a></li>' if BLOG_ON else ""
     blog_m = '<li><a href="blog/index.html">Blog</a></li>' if BLOG_ON else ""
     return f"""
@@ -123,7 +123,6 @@ def header(current=""):
           <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-services"{' class="is-current"' if svc_open else ''}>Services {ICONS['chevron']}</button>
           <ul class="menu" id="menu-services" data-open="false">
             <li><a href="seo.html">SEO <span>Show up on Google and Google Maps</span></a></li>
-            <li><a href="content-marketing.html">Content marketing <span>Articles that answer what customers search</span></a></li>
             <li><a href="meta-ads.html">Meta Ads management <span>Facebook and Instagram, set up right</span></a></li>
             <li><a href="services.html">All services <span>How the three work together</span></a></li>
             <li class="menu-cta"><a href="free-audit.html">Free SEO audit <span>Reviewed within 48 hours</span></a></li>
@@ -156,7 +155,6 @@ def header(current=""):
     <p class="group-title">Services</p>
     <ul>
       <li><a href="seo.html">SEO <span>Show up on Google and Google Maps</span></a></li>
-      <li><a href="content-marketing.html">Content marketing <span>Articles that answer what customers search</span></a></li>
       <li><a href="meta-ads.html">Meta Ads management <span>Facebook and Instagram, set up right</span></a></li>
       <li><a href="services.html">All services</a></li>
     </ul>
@@ -298,7 +296,6 @@ def footer():
         <h4>Services</h4>
         <ul>
           <li><a href="seo.html">SEO</a></li>
-          <li><a href="content-marketing.html">Content marketing</a></li>
           <li><a href="meta-ads.html">Meta Ads management</a></li>
           <li><a href="free-audit.html">Free SEO audit</a></li>
         </ul>
