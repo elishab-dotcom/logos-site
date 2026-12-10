@@ -22,7 +22,6 @@ PAGES = {
     "index.html": page_home.build,
     "services.html": page_services.build_services,
     "seo.html": page_services.build_seo,
-    "content-marketing.html": page_services.build_content,
     "meta-ads.html": page_services.build_meta,
     "about.html": page_about.build_about,
     "who-we-serve.html": page_about.build_serve,
@@ -85,8 +84,14 @@ NETLIFY_RULES = '''
   status = 200
 [[redirects]]
   from = "/content-marketing"
-  to = "/content-marketing.html"
-  status = 200
+  to = "/seo.html#content-marketing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/content-marketing.html"
+  to = "/seo.html#content-marketing"
+  status = 301
+  force = true
 [[redirects]]
   from = "/meta-ads"
   to = "/meta-ads.html"
