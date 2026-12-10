@@ -64,7 +64,7 @@ def build():
         <div>
           <h3>Content marketing</h3>
           <p>Articles that answer the questions your customers already type into Google — so they find you, trust you, and call.</p>
-          <a class="link" href="content-marketing.html">How content works at Logos</a>
+          <a class="link" href="seo.html#content-marketing">How content works at Logos</a>
         </div>
       </div>
       <div class="svc-row">
