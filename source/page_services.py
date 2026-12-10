@@ -51,8 +51,8 @@ def build_services():
         {mock_article()}
         <div>
           <h2 class="h3">Content marketing</h2>
-          <p>Planned, written, optimized and published articles built around what your customers search — plus fixes to the pages you already have.</p>
-          <a class="link" href="content-marketing.html">Content marketing in detail</a>
+          <p>A premium add-on to SEO: planned, written, optimized and published articles built around what your customers search — plus fixes to the pages you already have.</p>
+          <a class="link" href="seo.html#content-marketing">Content marketing add-on</a>
         </div>
       </div>
       <div class="svc-row">
@@ -161,33 +161,17 @@ def build_seo():
     </div>
   </div>
 </section>
-"""
-    html += closing("See where you rank today.", f"Free SEO audit of your rankings, Maps listing and site, reviewed by Michael within 48 hours.", "seo-closing") + footer()
-    return html
 
-# ---------------- Content marketing ----------------
-def build_content():
-    title = "Content Marketing for NJ Businesses | Logos"
-    desc = "SEO blog posts, content planning, on-page optimization and publishing for New Jersey businesses — content built around what your customers search."
-    html = head(title, desc, "content-marketing.html", service_ld("Content marketing", desc, "content-marketing.html")) + header("content-marketing.html")
-    html += f"""
-<section class="page-hero">
+<section class="section" id="content-marketing">
   <div class="wrap">
-    <div>
-      <p class="eyebrow">Content marketing</p>
-      <h1>Answer the questions your customers are already asking.</h1>
-      <p class="lede">Good content does two jobs at once: it helps you show up in search, and it gives people a reason to trust you before they call. At Logos, every article is tied to a search someone in New Jersey is actually making.</p>
-      {cta_row()}
-    </div>
-    {mock_article()}
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>What’s included.</h2>
-      <p>Research, writing, optimization and publishing. You review anything before it goes live.</p>
+    <div class="split split-5-7">
+      <div class="section-head">
+        <p class="eyebrow">Premium add-on</p>
+        <h2>Content marketing.</h2>
+        <p>Answer the questions your customers are already asking. Articles built around real New Jersey searches help you show up — and give people a reason to trust you before they call.</p>
+        <p>Add it to your SEO plan when you’re ready to grow faster. You review anything before it goes live.</p>
+      </div>
+      {mock_article()}
     </div>
     {included([
       ("SEO blog posts", "Researched, written, optimized and published articles that target real searches — useful to the reader, not filler."),
@@ -199,29 +183,10 @@ def build_content():
     ])}
   </div>
 </section>
-
-<section class="section band-tint">
-  <div class="wrap cols-2">
-    <div>
-      <h2>How it works.</h2>
-      {process([
-        "Research the topic, the intent behind the search and the sources.",
-        "Write and optimize for search without sacrificing accuracy or usefulness.",
-        "Review for quality, brand fit and facts — with your input where it matters.",
-        "Publish with proper headings, metadata, images and internal links.",
-        "Verify the page and track how it performs.",
-      ])}
-    </div>
-    <div class="callout">
-      <h3>What’s not included</h3>
-      <p>Blog writing and agreed-upon publishing are part of the service. New service pages, large website rewrites, custom design and complex development aren’t automatically included unless your proposal says so.</p>
-    </div>
-  </div>
-</section>
 """
-    # v1.7: proof — Michael's own posts (only once one is published)
+    # Dec 2026: content marketing is now a premium SEO add-on (its own page was removed). Michael's own posts, once one is published:
     html += blog.strip(_p.BLOG_POSTS, "Read our own blog.", "Plain-English posts from Michael. The same kind of content we write for clients.", "content-blog")
-    html += closing("Find the questions your site isn’t answering.", f"The free audit shows the searches you’re missing. Reviewed by Michael within 48 hours.", "content-closing") + footer()
+    html += closing("See where you rank today.", f"Free SEO audit of your rankings, Maps listing and site, reviewed by Michael within 48 hours.", "seo-closing") + footer()
     return html
 
 # ---------------- Meta Ads ----------------
