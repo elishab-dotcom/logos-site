@@ -60,8 +60,20 @@ ICONS = {
 BLOG_ON = False
 BLOG_POSTS = []   # published posts, newest first (filled by build.py)
 
+def page_url(path):
+    """Public URL for a page, without .html (Michael, Dec 2026: canonicals must be clean URLs).
+    index.html -> https://logosdigitalagency.com/   seo.html -> .../seo   blog/ -> .../blog/"""
+    p = path.lstrip("/")
+    if p in ("", "index.html"):
+        return SITE + "/"
+    if p.endswith("/index.html"):
+        p = p[:-len("index.html")]
+    elif p.endswith(".html"):
+        p = p[:-len(".html")]
+    return f"{SITE}/{p}"
+
 def head(title, desc, path, extra_ld="", og_type="website", og_image=None, extra_head=""):
-    url = f"{SITE}/{path}" if path != "index.html" else f"{SITE}/"
+    url = page_url(path)
     og_image = og_image or f"{SITE}/assets/img/og-image.png"
     return f"""<!doctype html>
 <html lang="en">
@@ -99,7 +111,8 @@ def head(title, desc, path, extra_ld="", og_type="website", og_image=None, extra
 """
 
 NAV_ITEMS = [
-    ("services", "Services"),
+    ("seo.html", "SEO"),
+    ("meta-ads.html", "Meta Ads"),
     ("serve", "Who we serve"),
     ("about.html", "About"),
     ("faq.html", "FAQ"),
@@ -108,7 +121,6 @@ NAV_ITEMS = [
 
 def header(current=""):
     def cur(p): return ' aria-current="page"' if current == p else ""
-    svc_open = current in ("services.html","seo.html","content-marketing.html","meta-ads.html","free-audit.html")
     blog_li = f'<li><a href="blog/index.html"{cur("blog")}>Blog</a></li>' if BLOG_ON else ""
     blog_m = '<li><a href="blog/index.html">Blog</a></li>' if BLOG_ON else ""
     return f"""
@@ -119,16 +131,8 @@ def header(current=""):
     </a>
     <nav aria-label="Main">
       <ul class="nav">
-        <li>
-          <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-services"{' class="is-current"' if svc_open else ''}>Services {ICONS['chevron']}</button>
-          <ul class="menu" id="menu-services" data-open="false">
-            <li><a href="seo.html">SEO <span>Show up on Google and Google Maps</span></a></li>
-            <li><a href="content-marketing.html">Content marketing <span>Articles that answer what customers search</span></a></li>
-            <li><a href="meta-ads.html">Meta Ads management <span>Facebook and Instagram, set up right</span></a></li>
-            <li><a href="services.html">All services <span>How the three work together</span></a></li>
-            <li class="menu-cta"><a href="free-audit.html">Free SEO audit <span>Reviewed within 48 hours</span></a></li>
-          </ul>
-        </li>
+        <li><a href="seo.html"{cur('seo.html')}>SEO</a></li>
+        <li><a href="meta-ads.html"{cur('meta-ads.html')}>Meta Ads</a></li>
         <li>
           <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-serve"{' class="is-current"' if current=='who-we-serve.html' else ''}>Who we serve {ICONS['chevron']}</button>
           <ul class="menu" id="menu-serve" data-open="false">
@@ -153,12 +157,9 @@ def header(current=""):
 </header>
 <div class="mobile-nav" id="mobile-nav" data-open="false">
   <div class="group">
-    <p class="group-title">Services</p>
     <ul>
-      <li><a href="seo.html">SEO <span>Show up on Google and Google Maps</span></a></li>
-      <li><a href="content-marketing.html">Content marketing <span>Articles that answer what customers search</span></a></li>
-      <li><a href="meta-ads.html">Meta Ads management <span>Facebook and Instagram, set up right</span></a></li>
-      <li><a href="services.html">All services</a></li>
+      <li><a href="seo.html">SEO</a></li>
+      <li><a href="meta-ads.html">Meta Ads</a></li>
     </ul>
   </div>
   <div class="group">
@@ -298,7 +299,6 @@ def footer():
         <h4>Services</h4>
         <ul>
           <li><a href="seo.html">SEO</a></li>
-          <li><a href="content-marketing.html">Content marketing</a></li>
           <li><a href="meta-ads.html">Meta Ads management</a></li>
           <li><a href="free-audit.html">Free SEO audit</a></li>
         </ul>
