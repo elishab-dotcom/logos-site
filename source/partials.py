@@ -60,8 +60,20 @@ ICONS = {
 BLOG_ON = False
 BLOG_POSTS = []   # published posts, newest first (filled by build.py)
 
+def page_url(path):
+    """Public URL for a page, without .html (Michael, Dec 2026: canonicals must be clean URLs).
+    index.html -> https://logosdigitalagency.com/   seo.html -> .../seo   blog/ -> .../blog/"""
+    p = path.lstrip("/")
+    if p in ("", "index.html"):
+        return SITE + "/"
+    if p.endswith("/index.html"):
+        p = p[:-len("index.html")]
+    elif p.endswith(".html"):
+        p = p[:-len(".html")]
+    return f"{SITE}/{p}"
+
 def head(title, desc, path, extra_ld="", og_type="website", og_image=None, extra_head=""):
-    url = f"{SITE}/{path}" if path != "index.html" else f"{SITE}/"
+    url = page_url(path)
     og_image = og_image or f"{SITE}/assets/img/og-image.png"
     return f"""<!doctype html>
 <html lang="en">
