@@ -129,7 +129,7 @@ def load():
         posts.append(Post(
             slug=slug,
             url=f"blog/{slug}.html",
-            abs_url=f"{SITE}/blog/{slug}.html",
+            abs_url=f"{SITE}/blog/{slug}",
             title=smart(str(meta.get("title") or slug.replace("-", " ").capitalize()).strip()),
             desc=smart(" ".join(str(meta.get("description") or "").split())),
             cat=str(meta.get("category") or "").strip(),
@@ -486,7 +486,7 @@ def _post_ld(p, og):
                 "inLanguage": "en-US",
                 "mainEntityOfPage": p.abs_url,
                 "author": {"@type": "Person", "name": AUTHOR_NAME, "jobTitle": "Founder",
-                           "url": f"{SITE}/about.html", "image": f"{SITE}/{AUTHOR_PHOTO}",
+                           "url": f"{SITE}/about", "image": f"{SITE}/{AUTHOR_PHOTO}",
                            "worksFor": {"@id": SITE + "/#org"}},
                 "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Logos Digital Agency",
                               "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/icon-512.png"}},
@@ -510,7 +510,7 @@ def build_post(p, posts, out):
     og = _og(out, p)
     extra = [RSS_LINK,
              f'<meta property="article:published_time" content="{p.date.isoformat()}">',
-             f'<meta property="article:author" content="{SITE}/about.html">']
+             f'<meta property="article:author" content="{SITE}/about">']
     if p.cat:
         extra.append(f'<meta property="article:section" content="{esc(p.cat)}">')
     if p.draft:
