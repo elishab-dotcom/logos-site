@@ -4,7 +4,7 @@ def build_about():
     title = "About Logos Digital Agency | Michael Lopez, Founder | NJ"
     desc = "Logos Digital Agency is a New Jersey marketing agency run by founder Michael Lopez. One strategy for SEO, content and Meta Ads — no silos, no overhead."
     person = ld({"@context": "https://schema.org", "@type": "Person", "name": "Michael Lopez", "jobTitle": "Founder",
-                 "worksFor": {"@id": SITE + "/#org"}, "url": SITE + "/about.html", "image": SITE + "/assets/img/michael-lopez-800.webp",
+                 "worksFor": {"@id": SITE + "/#org"}, "url": SITE + "/about", "image": SITE + "/assets/img/michael-lopez-800.webp",
                  "telephone": "+1-908-809-2052", "email": EMAIL})
     html = head(title, desc, "about.html", person) + header("about.html")
     html += f"""
