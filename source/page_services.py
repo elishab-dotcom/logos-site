@@ -13,7 +13,7 @@ def process(steps):
 
 def service_ld(name, desc, path):
     return ld({"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
-               "url": f"{SITE}/{path}", "provider": {"@id": SITE + "/#org"},
+               "url": f"{SITE}/{path[:-5] if path.endswith('.html') else path}", "provider": {"@id": SITE + "/#org"},
                "areaServed": {"@type": "State", "name": "New Jersey"}, "serviceType": name})
 
 def cta_row(primary="Get my free audit", secondary="Book a call"):
