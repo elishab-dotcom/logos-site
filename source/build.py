@@ -63,16 +63,67 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for name in PAGES:
         if name in NOINDEX: continue
-        loc = SITE + "/" if name == "index.html" else f"{SITE}/{name}"
+        loc = partials.page_url(name)  # clean URLs (no .html), same as the canonicals
         pri = "1.0" if name == "index.html" else ("0.9" if name == "free-audit.html" else ("0.3" if name in ("privacy.html","terms.html") else "0.7"))
         f.write(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><priority>{pri}</priority></url>\n")
     for loc, lastmod, pri in BLOG_ROWS:
         f.write(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>{pri}</priority></url>\n")
     f.write("</urlset>\n")
 
-open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /thank-you.html\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /thank-you.html\nDisallow: /thank-you\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
 
 NETLIFY_RULES = '''
+# Dec 2026: the clean URL is the real address (canonicals, sitemap). Old .html addresses 301 to it.
+[[redirects]]
+  from = "/services.html"
+  to = "/services"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/seo.html"
+  to = "/seo"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/meta-ads.html"
+  to = "/meta-ads"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/who-we-serve.html"
+  to = "/who-we-serve"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/free-audit.html"
+  to = "/free-audit"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/faq.html"
+  to = "/faq"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms"
+  status = 301
+  force = true
 # Clean URLs: /seo also serves seo.html (internal links use the .html files so the site works anywhere)
 [[redirects]]
   from = "/services"
@@ -84,12 +135,12 @@ NETLIFY_RULES = '''
   status = 200
 [[redirects]]
   from = "/content-marketing"
-  to = "/seo.html#content-marketing"
+  to = "/seo#content-marketing"
   status = 301
   force = true
 [[redirects]]
   from = "/content-marketing.html"
-  to = "/seo.html#content-marketing"
+  to = "/seo#content-marketing"
   status = 301
   force = true
 [[redirects]]
@@ -110,7 +161,7 @@ NETLIFY_RULES = '''
   status = 200
 [[redirects]]
   from = "/audit"
-  to = "/free-audit.html"
+  to = "/free-audit"
   status = 301
 [[redirects]]
   from = "/contact"
