@@ -75,21 +75,12 @@ def build_about():
 
 
 def build_serve():
-    title = "NJ Home Services, Law Firms & Practices We Serve | Logos"
-    desc = "Logos works with New Jersey home service companies, law firms, dental and medical practices and local businesses whose customers search before they call."
+    # v1.9: overview page — each industry has its own page (see page_industries.py)
+    from page_industries import INDUSTRIES
+    title = "Industries We Serve in New Jersey | Logos Digital Agency"
+    desc = "Logos works with New Jersey doctors, law firms, dentists, HVAC companies, plumbers, roofers, electricians, auto repair shops, local service businesses and new businesses."
     html = head(title, desc, "who-we-serve.html") + header("who-we-serve.html")
-    def industry(anchor, name, query, lede, body, fits, note):
-        chips = "".join(f"<span>{f}</span>" for f in fits)
-        return f"""
-<article class="industry" id="{anchor}">
-  {query_card(name, query, note, "free-audit.html")}
-  <div>
-    <h2>{name}</h2>
-    <p class="lede">{lede}</p>
-    <p>{body}</p>
-    <div class="fits">{chips}</div>
-  </div>
-</article>"""
+    cards = "".join(query_card(i["name"], i["query"], i["sub"] + f' <span class="q-more">See the page {ICONS["arrow"]}</span>', f'{i["slug"]}.html') for i in INDUSTRIES)
     html += f"""
 <section class="page-hero no-visual">
   <div class="wrap">
@@ -104,26 +95,7 @@ def build_serve():
 
 <section class="section">
   <div class="wrap">
-    {industry("home-services", "Home services", "water heater repair near me",
-      "Plumbers, HVAC companies, roofers, electricians and other contractors who need to show up the moment a homeowner has a problem.",
-      "Most of these searches happen on a phone and end in a call within minutes. Your Google Maps listing and a fast, clear website do most of the work; Meta Ads put seasonal offers in front of the right neighborhoods.",
-      ["Local SEO", "Google Maps", "Meta Ads"], "Typed on a phone, usually while the problem is happening")}
-    {industry("law-firms", "Law firms", "estate planning attorney nj",
-      "Local practices that run on trust, reputation and being found for the right kind of case.",
-      "Useful content builds authority before the first consultation. SEO puts you in front of people researching their situation, and carefully targeted ads can promote a seminar or consultation to local homeowners.",
-      ["SEO", "Content", "Meta Ads"], "Typed by someone already researching their situation")}
-    {industry("dental-medical", "Dental &amp; medical practices", "dentist open saturday edison nj",
-      "Dentists, medical offices and specialists who need a steady flow of new patients from the towns they serve.",
-      "Reviews, a complete Business Profile and pages that answer patient questions drive new-patient calls. Ads can promote a new-patient special to the local area.",
-      ["Local SEO", "Content", "Meta Ads"], "Often searched in the evening, after work")}
-    {industry("local-businesses", "Local service businesses", "auto detailing morristown",
-      "Any New Jersey business that serves a local customer base and needs more of the right people to find it online.",
-      "If your customers search before they call, the same plan applies: show up, earn trust, make the next step obvious — and measure what happened.",
-      ["SEO", "Content", "Meta Ads"], "The search that happens right before the call")}
-    {industry("new-businesses", "Just starting out", "bakery near me",
-      "New owners who want to look established from day one.",
-      "First impressions happen online now. Start with a professional website, a complete Google listing and a plan to get found. Michael helps you plan it, recommends web developers he trusts to build it at a fair price, and handles the marketing from there.",
-      ["Website plan", "Google Maps", "Local SEO"], "Your first customers will search before they visit")}
+    <div class="serve-grid">{cards}</div>
   </div>
 </section>
 
