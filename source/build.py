@@ -14,7 +14,7 @@ import blog
 POSTS = blog.load()
 partials.BLOG_POSTS[:] = POSTS
 partials.BLOG_ON = bool(POSTS)
-import page_home, page_services, page_about, page_misc, titlecase
+import page_home, page_services, page_about, page_misc, page_industries, titlecase
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get("OUT") or os.path.join(ROOT, "logos-site")
@@ -25,6 +25,7 @@ PAGES = {
     "meta-ads.html": page_services.build_meta,
     "about.html": page_about.build_about,
     "who-we-serve.html": page_about.build_serve,
+    **page_industries.builders(),   # v1.9: doctors.html, law-firms.html, ... (one page per industry)
     "free-audit.html": page_misc.build_audit,
     "contact.html": page_misc.build_contact,
     "faq.html": page_misc.build_faq,
@@ -72,6 +73,7 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
 
 # Dec 2026 (Michael): /llms.txt, a plain-text guide to the site for AI assistants (format: llmstxt.org).
 # Rebuilt on every deploy, so blog posts Michael publishes are listed automatically.
+import html as _hh
 def _llms_txt():
     u = partials.page_url
     book = partials._BOOK if partials.BOOKING_EXTERNAL else u("contact.html") + "#book"
@@ -82,8 +84,8 @@ def _llms_txt():
         "It offers SEO (with content marketing as a premium add-on) and Meta Ads management for Facebook "
         "and Instagram under one strategy, plus a free SEO audit reviewed by Michael within 48 hours.",
         "",
-        "- Serves businesses throughout New Jersey: home services (plumbers, HVAC, roofers, electricians), "
-        "law firms, dental and medical practices, and other local service businesses.",
+        "- Serves businesses throughout New Jersey: doctors, law firms, dentists, HVAC companies, plumbers, roofers, "
+        "electricians, auto repair shops, other local service businesses, and businesses just starting out.",
         "- Clients work directly with Michael, and reports are written in plain English.",
         f"- Phone: {partials.PHONE}",
         f"- Email: {partials.EMAIL}",
@@ -99,10 +101,14 @@ def _llms_txt():
         "## Company",
         "",
         f"- [About]({u('about.html')}): Who Michael Lopez is and how Logos works.",
-        f"- [Who we serve]({u('who-we-serve.html')}): Home service companies, law firms, dental and medical practices and local businesses.",
+        f"- [Who we serve]({u('who-we-serve.html')}): Every industry Logos works with, each with its own page.",
         f"- [FAQ]({u('faq.html')}): How long SEO takes, what the free audit includes, pricing, AI-assisted work and who you work with.",
         f"- [Contact]({u('contact.html')}): Call, email, book a consultation or request a free audit.",
+        "",
+        "## Industries",
+        "",
     ]
+    L += [f"- [{i['name']}]({u(i['slug'] + '.html')}): {_hh.unescape(i['desc'])}" for i in page_industries.INDUSTRIES]
     live = [p for p in POSTS if not p.draft]
     if live:
         L += ["", "## Blog", "", f"- [All posts]({SITE}/blog/): Plain-English marketing advice for New Jersey businesses."]
@@ -118,6 +124,16 @@ print("wrote llms.txt")
 
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /thank-you.html\nDisallow: /thank-you\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
 
+INDUSTRY_RULES = "".join(f'''[[redirects]]
+  from = "/{p}"
+  to = "/{p[:-5]}"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/{p[:-5]}"
+  to = "/{p}"
+  status = 200
+''' for p in page_industries.INDUSTRY_PAGES)
 NETLIFY_RULES = '''
 # Dec 2026: the clean URL is the real address (canonicals, sitemap). Old .html addresses 301 to it.
 [[redirects]]
@@ -230,6 +246,8 @@ NETLIFY_RULES = '''
   to = "/thank-you.html"
   status = 200
 
+# v1.9: one page per industry (generated from page_industries.INDUSTRIES)
+''' + INDUSTRY_RULES + '''
 # Don't serve this config file or other non-site files
 [[redirects]]
   from = "/netlify.toml"
