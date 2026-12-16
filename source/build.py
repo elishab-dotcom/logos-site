@@ -70,6 +70,52 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>{pri}</priority></url>\n")
     f.write("</urlset>\n")
 
+# Dec 2026 (Michael): /llms.txt, a plain-text guide to the site for AI assistants (format: llmstxt.org).
+# Rebuilt on every deploy, so blog posts Michael publishes are listed automatically.
+def _llms_txt():
+    u = partials.page_url
+    book = partials._BOOK if partials.BOOKING_EXTERNAL else u("contact.html") + "#book"
+    L = [
+        "# Logos Digital Agency",
+        "",
+        "> Logos Digital Agency is a New Jersey digital marketing agency run by founder Michael Lopez. "
+        "It offers SEO (with content marketing as a premium add-on) and Meta Ads management for Facebook "
+        "and Instagram under one strategy, plus a free SEO audit reviewed by Michael within 48 hours.",
+        "",
+        "- Serves businesses throughout New Jersey: home services (plumbers, HVAC, roofers, electricians), "
+        "law firms, dental and medical practices, and other local service businesses.",
+        "- Clients work directly with Michael, and reports are written in plain English.",
+        f"- Phone: {partials.PHONE}",
+        f"- Email: {partials.EMAIL}",
+        f"- Book a 30-minute consultation: {book}",
+        "",
+        "## Services",
+        "",
+        f"- [SEO]({u('seo.html')}): Local SEO for New Jersey businesses: keyword research, audits, Google Business Profile, "
+        "content marketing (premium add-on) and plain-English reporting.",
+        f"- [Meta Ads management]({u('meta-ads.html')}): Facebook and Instagram ad management: strategy, targeting, creative and conversion tracking.",
+        f"- [Free SEO audit]({u('free-audit.html')}): Michael reviews your rankings, Google Maps listing, AI visibility and site speed within 48 hours.",
+        "",
+        "## Company",
+        "",
+        f"- [About]({u('about.html')}): Who Michael Lopez is and how Logos works.",
+        f"- [Who we serve]({u('who-we-serve.html')}): Home service companies, law firms, dental and medical practices and local businesses.",
+        f"- [FAQ]({u('faq.html')}): How long SEO takes, what the free audit includes, pricing, AI-assisted work and who you work with.",
+        f"- [Contact]({u('contact.html')}): Call, email, book a consultation or request a free audit.",
+    ]
+    live = [p for p in POSTS if not p.draft]
+    if live:
+        L += ["", "## Blog", "", f"- [All posts]({SITE}/blog/): Plain-English marketing advice for New Jersey businesses."]
+        L += [f"- [{p.title}]({p.abs_url})" + (f": {p.desc}" if p.desc else "") for p in live]
+    L += ["", "## Optional", "",
+          f"- [Services overview]({u('services.html')}): How SEO, content and Meta Ads work together.",
+          f"- [Privacy policy]({u('privacy.html')})",
+          f"- [Terms]({u('terms.html')})"]
+    return "\n".join(L) + "\n"
+
+open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(_llms_txt())
+print("wrote llms.txt")
+
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /thank-you.html\nDisallow: /thank-you\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
 
 NETLIFY_RULES = '''
@@ -204,6 +250,11 @@ NETLIFY_RULES = '''
     Strict-Transport-Security = "max-age=31536000"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
     Cross-Origin-Opener-Policy = "same-origin-allow-popups"   # v1.7: lets the /admin GitHub sign-in popup report back
+# AI-assistant guide (llms.txt): serve as UTF-8 text
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
 # Private tools/pages: keep out of Google even if someone links to them
 [[headers]]
   for = "/audit-builder/*"
