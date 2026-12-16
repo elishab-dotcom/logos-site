@@ -26,7 +26,7 @@ BOOKING_URL = _hh.escape(_BOOK, quote=True) if BOOKING_EXTERNAL else "contact.ht
 # load it with <script src="assets/js/tracking.js" defer>, and set TRACKING_ON = True below to allow their domains.
 import hashlib as _h, base64 as _b
 # Bump on every release: assets are cached for a year, so a new ?v= makes returning visitors get the new CSS/JS
-ASSET_VER = "1.8.2"
+ASSET_VER = "1.9.2"
 JS_FLAG = 'document.documentElement.classList.add("js")'
 _JS_FLAG_HASH = "sha256-" + _b.b64encode(_h.sha256(JS_FLAG.encode()).digest()).decode()
 TRACKING_ON = False
@@ -123,6 +123,10 @@ def header(current=""):
     def cur(p): return ' aria-current="page"' if current == p else ""
     blog_li = f'<li><a href="blog/index.html"{cur("blog")}>Blog</a></li>' if BLOG_ON else ""
     blog_m = '<li><a href="blog/index.html">Blog</a></li>' if BLOG_ON else ""
+    from page_industries import INDUSTRIES, INDUSTRY_PAGES  # v1.9: one page per industry
+    serve_open = current == "who-we-serve.html" or current in INDUSTRY_PAGES
+    serve_items = "\n            ".join(f'<li><a href="{i["slug"]}.html"{cur(i["slug"] + ".html")}>{i["name"]} <span>{i["sub"]}</span></a></li>' for i in INDUSTRIES)
+    serve_m = "\n      ".join(f'<li><a href="{i["slug"]}.html">{i["name"]}</a></li>' for i in INDUSTRIES) + '\n      <li><a href="who-we-serve.html">All industries</a></li>'
     return f"""
 <header class="header">
   <div class="wrap">
@@ -134,12 +138,10 @@ def header(current=""):
         <li><a href="seo.html"{cur('seo.html')}>SEO</a></li>
         <li><a href="meta-ads.html"{cur('meta-ads.html')}>Meta Ads</a></li>
         <li>
-          <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-serve"{' class="is-current"' if current=='who-we-serve.html' else ''}>Who we serve {ICONS['chevron']}</button>
-          <ul class="menu" id="menu-serve" data-open="false">
-            <li><a href="who-we-serve.html#home-services">Home services <span>Plumbers, HVAC, roofers, electricians</span></a></li>
-            <li><a href="who-we-serve.html#law-firms">Law firms <span>Local practices that run on referrals and search</span></a></li>
-            <li><a href="who-we-serve.html#dental-medical">Dental &amp; medical <span>Practices that need new patients</span></a></li>
-            <li><a href="who-we-serve.html#local-businesses">Local service businesses <span>Anyone customers search for before calling</span></a></li>
+          <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-serve"{' class="is-current"' if serve_open else ''}>Who we serve {ICONS['chevron']}</button>
+          <ul class="menu menu-serve" id="menu-serve" data-open="false">
+            {serve_items}
+            <li class="menu-cta menu-all"><a href="who-we-serve.html">All industries <span>See everyone Logos works with</span></a></li>
           </ul>
         </li>
         <li><a href="about.html"{cur('about.html')}>About</a></li>
@@ -165,10 +167,7 @@ def header(current=""):
   <div class="group">
     <p class="group-title">Who we serve</p>
     <ul>
-      <li><a href="who-we-serve.html#home-services">Home services</a></li>
-      <li><a href="who-we-serve.html#law-firms">Law firms</a></li>
-      <li><a href="who-we-serve.html#dental-medical">Dental &amp; medical</a></li>
-      <li><a href="who-we-serve.html#local-businesses">Local service businesses</a></li>
+      {serve_m}
     </ul>
   </div>
   <div class="group">
