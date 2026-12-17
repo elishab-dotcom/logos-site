@@ -25,7 +25,7 @@ That distinction should shape your priorities: visibility matters, but visibilit
 
 ## AI Search Engine Optimization vs. Generative Engine Optimization
 
-For planning purposes, use **AI search engine optimization** as the broader label for improving discoverability in AI-powered search experiences. Use **generative engine optimization** for the narrower objective of contributing to generated answers. These are working distinctions, not separate rulebooks: Google considers optimization for its generative search features part of SEO. ([developers.google.com](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide))
+For planning purposes, use AI search engine optimization as the broader label for improving discoverability in AI-powered search experiences. Use generative engine optimization for the narrower objective of contributing to generated answers. These are working distinctions, not separate rulebooks: Google considers optimization for its generative search features part of SEO. ([developers.google.com](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide))
 
 A practical way to connect SEO and GEO is to organize work around three goals:
 
