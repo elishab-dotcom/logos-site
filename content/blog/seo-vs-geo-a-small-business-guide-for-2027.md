@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /blog/seo-vs-geo-what-small-businesses-need-to-know-in-2027.html
 published: true
 title: 'SEO vs. GEO: A Small Business Guide for 2027'
 description: Explore the differences between SEO and GEO, how AI is transforming online search, and how small businesses can improve their digital visibility in 2027.
