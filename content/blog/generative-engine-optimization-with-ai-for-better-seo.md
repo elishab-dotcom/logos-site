@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 title: Generative Engine Optimization With AI for Better SEO
 description: Explore generative engine optimization with AI for enhanced SEO. Learn how to improve AI answer visibility, create useful content, and measure results.
 category: SEO
