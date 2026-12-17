@@ -5,8 +5,8 @@ description: Explore generative engine optimization with AI for enhanced SEO. Le
 category: SEO
 date: 2026-12-16
 query: What is generative engine optimization (GEO)?
-cover: ''
-cover_alt: ''
+cover: /media/blog/generative-engine-optimization-explained.webp
+cover_alt: Illustration of generative engine optimization (GEO), showing how optimized website content can earn citations in AI-generated search results.
 ---
 
 # AI-Powered Generative Engine Optimization for SEO
