@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 title: 'Organic vs. Paid Marketing: Where Should You Invest?'
 description: Learn the differences between organic and paid marketing, their costs and benefits, and how to allocate your marketing budget for sustainable business growth.
 category: SEO
