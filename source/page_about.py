@@ -1,33 +1,39 @@
 from partials import *
 
+import sections as sec
+from html import escape
+
+
 def build_about():
+    data = sec.load("about")
     title = "About Logos Digital Agency | Michael Lopez, Founder | NJ"
-    desc = "Logos Digital Agency is a New Jersey marketing agency run by founder Michael Lopez. One strategy for SEO, content and Meta Ads — no silos, no overhead."
+    desc = "Logos Digital Agency is a New Jersey marketing agency run by founder Michael Lopez. Learn how we plan, manage and report on SEO and Meta Ads."
     person = ld({"@context": "https://schema.org", "@type": "Person", "name": "Michael Lopez", "jobTitle": "Founder",
                  "worksFor": {"@id": SITE + "/#org"}, "url": SITE + "/about", "image": SITE + "/assets/img/michael-lopez-800.webp",
                  "telephone": "+1-908-809-2052", "email": EMAIL})
     html = head(title, desc, "about.html", person) + header("about.html")
     html += f"""
-<section class="page-hero no-visual">
+<section class="page-hero about-top">
   <div class="wrap">
     <div>
       <p class="eyebrow">About Logos</p>
-      <h1>Marketing with reason.</h1>
-      <p class="lede">Logos is a New Jersey digital marketing agency built on one idea: SEO, content and paid advertising should work together, not in silos. It’s run by the person you’ll actually talk to.</p>
-      <p class="word"><b>logos</b> <i>Greek · word, reason</i></p>
+      <h1>{escape(data["intro"][0])}</h1>
+      {sec.paragraphs(data["intro"][1:]).replace("Greek word logos,", "Greek word <i>logos</i>,")}
     </div>
+    <img class="about-mark" src="assets/img/logo-mark-dark@2x.png" alt="" width="248" height="242">
   </div>
 </section>
 
-<section class="section">
+{sec.story(data["story"], "our-story")}
+
+<section class="section band-tint">
   <div class="wrap founder">
     <div class="founder-photo">
       <img src="assets/img/michael-lopez-800.webp" srcset="assets/img/michael-lopez-480.webp 480w, assets/img/michael-lopez-800.webp 800w, assets/img/michael-lopez-1200.webp 1200w" sizes="(max-width: 1023px) 90vw, 440px" width="800" height="1000" alt="Michael Lopez, founder of Logos Digital Agency">
     </div>
     <div>
       <h2>Michael Lopez, founder.</h2>
-      <p class="lede">Most businesses end up with disconnected marketing — an agency on the ads, a freelancer on the blog, and nobody making sure any of it points the same way. I started Logos to fix that.</p>
-      <p>I do the strategy, I review every deliverable, and I’m the one who picks up when you call. You get one plan, one point of contact and reports you can read without a glossary.</p>
+      {sec.paragraphs(data["founder"])}
       <div class="actions" style="margin-top:var(--s3)">
         <a class="btn btn-blue" href="tel:{PHONE_TEL}">{ICONS['phone']} Call {PHONE}</a>
         <a class="btn btn-outline" href="mailto:{EMAIL}">Email Michael</a>
@@ -36,39 +42,13 @@ def build_about():
   </div>
 </section>
 
-<section class="section band-tint">
-  <div class="wrap cols-2">
-    <div>
-      <h2>Lean on purpose.</h2>
-      <p class="lede">Logos is an AI-assisted agency. AI handles the research, analysis and busywork. Michael handles the strategy, and a person reviews everything before you see it.</p>
-      <p>That means no layers of account managers and no padding on your bill to cover them. The efficiency goes back into the work.</p>
-    </div>
-    <div class="callout">
-      <h3>How Logos works</h3>
-      <ul class="checklist">
-        <li>{ICONS['check']}<div><strong>One strategy</strong><span>SEO, content and ads pointed at the same goal: real inquiries.</span></div></li>
-        <li>{ICONS['check']}<div><strong>Clear scope</strong><span>Every proposal says what’s included and what isn’t.</span></div></li>
-        <li>{ICONS['check']}<div><strong>Honest timelines</strong><span>SEO takes months. Ads move faster. You’ll hear both.</span></div></li>
-        <li>{ICONS['check']}<div><strong>Plain-English reporting</strong><span>What changed, what it means, what’s next.</span></div></li>
-        <li>{ICONS['check']}<div><strong>New Jersey only</strong><span>Local businesses, local searches, local competition.</span></div></li>
-      </ul>
-    </div>
+<section class="feature" id="how-logos-works">
+  <div class="wrap">
+    <h2>{escape(data["works"])}</h2>
+    {sec.definitions(data["values"])}
   </div>
 </section>
-
-<section class="section">
-  <div class="wrap cols-2">
-    <div>
-      <h2>Who it’s for.</h2>
-      <p class="lede">Businesses throughout New Jersey — service companies, professional practices and growing businesses that need marketing to actually do something.</p>
-      <a class="btn btn-outline" href="who-we-serve.html">Who we serve</a>
-    </div>
-    <div>
-      <h2>Where it’s going.</h2>
-      <p class="lede">Logos starts in New Jersey because that’s where it can do the best work. As clients grow, so does the plan — more services, deeper pages, and eventually more of the map.</p>
-    </div>
-  </div>
-</section>
+{sec.explore(data)}
 """
     html += closing("Start with the free audit.", f"Michael reviews your site personally and gets back to you within 48 hours.", "about-closing") + footer()
     return html

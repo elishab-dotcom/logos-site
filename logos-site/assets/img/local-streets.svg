@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 780" fill="none">
+<defs>
+ <pattern id="a" patternUnits="userSpaceOnUse" width="166" height="107" patternTransform="rotate(-17)">
+  <path stroke="#fff" stroke-width="4" d="M0 0H166V107H0ZM55 0v107M110 0v107M0 53h110M110 29h56M110 77h56"/>
+  <path stroke="#fff" stroke-opacity=".6" stroke-width="1.5" d="M27 4v98M81 4v98M115 54h45"/>
+ </pattern>
+ <pattern id="b" patternUnits="userSpaceOnUse" width="216" height="151" patternTransform="rotate(27)">
+  <path stroke="#fff" stroke-width="4" d="M0 1H216M1 0V151M77 0V150M145 0V150M0 48H145M0 105H145M145 76H215"/>
+  <path stroke="#fff" stroke-opacity=".75" stroke-width="2" d="M37 0v151M111 50v101M182 0v151"/>
+ </pattern>
+ <pattern id="c" patternUnits="userSpaceOnUse" width="112" height="91" patternTransform="rotate(-6)">
+  <path stroke="#fff" stroke-width="4" d="M1 0h111M0 0v91M54 0v91M0 31h112M0 62h112"/>
+ </pattern>
+ <path id="arteries" d="M182 -10L330 176L471 335Q520 369 624 368L841 346Q872 341 887 296L1013 -8 M143 790L404 451L474 317L597 -33M657 806L669 672Q672 628 712 594L798 501L891 317L1061 241 M105 34L359 124L612 182Q786 228 866 218L1080 145 M154 300L393 222L564 128L666 -12 M89 714L530 558Q621 529 719 520L819 509Q871 507 971 561L1068 623 M698 -50L778 165Q803 223 819 348L833 415L872 553L911 794 M-31 572L306 492L473 418L656 391L840 347L1061 404"/>
+ <path id="river" d="M116 699C178 575 233 615 324 534S458 315 550 406S606 530 714 485S799 372 908 416S986 414 1071 326"/>
+</defs>
+<rect width="1040" height="780" fill="#d5e4f5"/>
+<path d="M0 0H626L449 360L342 494L0 633Z" fill="url(#a)"/>
+<path d="M603 0H1040V150L884 306L774 349L470 335Z" fill="url(#b)"/>
+<path d="M0 595L466 327L833 282L1040 132V780H0Z" fill="url(#c)"/>
+<path d="M826 406L1040 408V780H685L757 586Z" fill="url(#b)"/>
+<path d="M0 642L394 474L564 560L624 780H0Z" fill="url(#a)"/>
+<g fill="#bddbcf">
+  <path d="M923 143L967 30L1040 60V139L979 163Z"/>
+  <path d="M915 347L940 292L1004 279L1025 326L993 363Z"/>
+  <path d="M726 682L829 607L868 637L854 709L792 747Z"/>
+  <path d="M328 165L419 130L444 196L375 218Z"/>
+  <path d="M209 366L292 343L320 418L274 462L237 442Z"/>
+  <path d="M441 695L506 639L564 694L527 740L457 755Z"/>
+</g>
+<use href="#river" stroke="#c2dfd9" stroke-width="68"/>
+<use href="#river" stroke="#94bde5" stroke-width="36"/>
+<path stroke="#94bde5" stroke-width="7" d="M885 408Q944 398 947 338C951 229 998 277 1040 194M314 542Q180 605 161 457T0 323"/>
+<use href="#arteries" stroke="#c3d7eb" stroke-width="12"/>
+<use href="#arteries" stroke="white" stroke-width="9"/>
+<path stroke="white" stroke-width="4" d="M1040 212L954 246Q926 257 937 265L950 277M950 246L936 222Q931 215 941 211L1015 181 M952 280L934 248L910 266L928 251M935 222L902 235L887 270 M1020 181L1035 218M915 611L834 759M0 334L264 256L386 209 M750 349L772 470L780 510M984 397L954 476L942 518M828 387L910 363L955 373M695 681L678 745L694 779"/>
+<g fill="#4783bd" stroke="white" stroke-width="4">
+  <circle cx="814" cy="230" r="8"/><circle cx="396" cy="220" r="8"/><circle cx="872" cy="528" r="8"/><circle cx="378" cy="612" r="8"/>
+</g>
+</svg>

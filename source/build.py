@@ -323,4 +323,24 @@ open(os.path.join(OUT, "site.webmanifest"), "w").write('''{
   "display": "browser"
 }
 ''')
+
+# Isolate client reviews from the live forms, crawler settings and blog admin.
+if os.getenv("CONTEXT") in ("deploy-preview", "branch-deploy"):
+    from pathlib import Path
+    review = Path(OUT)
+    for page in review.rglob("*.html"):
+        if page.relative_to(review).parts[0] in ("admin", "audit-builder"):
+            continue
+        html = page.read_text(encoding="utf-8")
+        if 'name="robots"' not in html:
+            html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">')
+        prefix = "../" * (len(page.relative_to(review).parts) - 1)
+        html = html.replace('href="https://logosdigitalagency.com/"', f'href="{prefix}index.html"')
+        html = html.replace("form-action 'self'", "form-action 'none'")
+        html = html.replace('data-netlify="true"', 'data-preview="true"')
+        html = html.replace('</body>', f'<script src="{prefix}assets/js/preview.js" defer></script>\n</body>')
+        page.write_text(html, encoding="utf-8")
+    (review / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    (review / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n  Content-Security-Policy: form-action 'none'\n", encoding="utf-8")
+
 print("done")

@@ -26,7 +26,7 @@ BOOKING_URL = _hh.escape(_BOOK, quote=True) if BOOKING_EXTERNAL else "contact.ht
 # load it with <script src="assets/js/tracking.js" defer>, and set TRACKING_ON = True below to allow their domains.
 import hashlib as _h, base64 as _b
 # Bump on every release: assets are cached for a year, so a new ?v= makes returning visitors get the new CSS/JS
-ASSET_VER = "1.9.2"
+ASSET_VER = "1.10.1"
 JS_FLAG = 'document.documentElement.classList.add("js")'
 _JS_FLAG_HASH = "sha256-" + _b.b64encode(_h.sha256(JS_FLAG.encode()).digest()).decode()
 TRACKING_ON = False
@@ -74,6 +74,9 @@ def page_url(path):
 
 def head(title, desc, path, extra_ld="", og_type="website", og_image=None, extra_head=""):
     url = page_url(path)
+    page_css = ""
+    if path in ("index.html", "about.html", "seo.html", "meta-ads.html"):
+        page_css = f'\n<link rel="stylesheet" href="assets/css/pages.css?v={ASSET_VER}">'
     og_image = og_image or f"{SITE}/assets/img/og-image.png"
     return f"""<!doctype html>
 <html lang="en">
@@ -101,7 +104,7 @@ def head(title, desc, path, extra_ld="", og_type="website", og_image=None, extra
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v={ASSET_VER}">
+<link rel="stylesheet" href="assets/css/site.css?v={ASSET_VER}">{page_css}
 <script>{JS_FLAG}</script>
 {extra_head}
 {extra_ld}
@@ -120,6 +123,8 @@ NAV_ITEMS = [
 ]
 
 def header(current=""):
+    consult = current == "meta-ads.html"
+    cta = BOOKING_URL if consult else "free-audit.html"
     def cur(p): return ' aria-current="page"' if current == p else ""
     blog_li = f'<li><a href="blog/index.html"{cur("blog")}>Blog</a></li>' if BLOG_ON else ""
     blog_m = '<li><a href="blog/index.html">Blog</a></li>' if BLOG_ON else ""
@@ -152,7 +157,7 @@ def header(current=""):
     </nav>
     <div class="header-right">
       <a class="header-phone" href="tel:{PHONE_TEL}" aria-label="Call {PHONE}">{ICONS['phone']} <span class="hp-num">{PHONE}</span></a>
-      <a class="btn btn-cta btn-sm" href="free-audit.html">Free SEO audit</a>
+      <a class="btn btn-cta btn-sm" href="{cta}">{'Free consultation' if consult else 'Free SEO audit'}</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">{ICONS['menu']}{ICONS['close']}<span class="nav-toggle-label" aria-hidden="true"><span class="l-open">Menu</span><span class="l-close">Close</span></span></button>
     </div>
   </div>
@@ -179,7 +184,7 @@ def header(current=""):
     </ul>
   </div>
   <div class="mobile-cta">
-    <a class="btn btn-cta btn-lg" href="free-audit.html">Get my free SEO audit</a>
+    <a class="btn btn-cta btn-lg" href="{cta}">{'Schedule a Free Consultation' if consult else 'Get my free SEO audit'}</a>
     <a class="btn btn-outline btn-lg" href="tel:{PHONE_TEL}">{ICONS['phone']} Call {PHONE}</a>
   </div>
 </div>
@@ -190,22 +195,27 @@ def audit_form(variant="inline", source="home-hero", dark=False):
     """Netlify form. variant: inline (website+email+button) or full (adds optional fields)."""
     sid = source.replace("-", "_")
     if variant == "inline":
+        hero = source == "home-hero"
+        website_icon = '<svg class="field-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.2"/><path d="M3 12h18"/></svg>' if hero else ""
+        email_icon = '<svg class="field-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 7.8 6a2 2 0 0 0 2.4 0l7.8-6"/></svg>' if hero else ""
+        button_icon = ' <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>' if hero else ""
+        example = "example.com" if hero else "yourbusiness.com"
         return f"""
 <form class="form-inline" name="free-audit" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-validate>
   <input type="hidden" name="form-name" value="free-audit">
   <input type="hidden" name="source" value="{source}">
   <p class="form-hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   <div class="field">
-    <label for="website-{sid}">Your website</label>
-    <input class="input" id="website-{sid}" name="website" type="text" maxlength="200" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required>
-    <span class="field-error" aria-live="polite"></span>
+    <label for="website-{sid}">{website_icon}Your website</label>
+    <input class="input" id="website-{sid}" enterkeyhint="next" autocapitalize="none" spellcheck="false" autocorrect="off" aria-describedby="website-{sid}-error" name="website" type="text" maxlength="200" inputmode="url" autocomplete="url" placeholder="{example}" required>
+    <span class="field-error" id="website-{sid}-error" aria-live="polite"></span>
   </div>
   <div class="field">
-    <label for="email-{sid}">Email</label>
-    <input class="input" id="email-{sid}" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@yourbusiness.com" required>
-    <span class="field-error" aria-live="polite"></span>
+    <label for="email-{sid}">{email_icon}Email</label>
+    <input class="input" id="email-{sid}" enterkeyhint="go" autocapitalize="none" spellcheck="false" autocorrect="off" aria-describedby="email-{sid}-error" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@{example}" required>
+    <span class="field-error" id="email-{sid}-error" aria-live="polite"></span>
   </div>
-  <button class="btn btn-cta" type="submit">Get my free audit</button>
+  <button class="btn btn-cta" type="submit">Get my free audit{button_icon}</button>
   <div class="form-status" role="status" aria-live="polite" style="grid-column:1/-1"></div>
 </form>"""
     # full
@@ -283,7 +293,9 @@ def closing(heading="Find out where your website stands.", sub=f"Free SEO audit,
 </section>
 """
 
-def footer():
+def footer(consult=False):
+    cta = BOOKING_URL if consult else "free-audit.html"
+    label = "Free consultation" if consult else "Free SEO audit"
     blog_f = '<li><a href="blog/index.html">Blog</a></li>' if BLOG_ON else ""
     return f"""
 </main>
@@ -299,7 +311,7 @@ def footer():
         <ul>
           <li><a href="seo.html">SEO</a></li>
           <li><a href="meta-ads.html">Meta Ads management</a></li>
-          <li><a href="free-audit.html">Free SEO audit</a></li>
+          <li><a href="{cta}">{label}</a></li>
         </ul>
       </div>
       <div>
@@ -332,7 +344,7 @@ def footer():
 </footer>
 <div class="mobile-bar" aria-label="Quick actions">
   <a class="btn btn-outline" href="tel:{PHONE_TEL}">{ICONS['phone']} Call</a>
-  <a class="btn btn-cta" href="free-audit.html">Free SEO audit</a>
+  <a class="btn btn-cta" href="{cta}">{label}</a>
 </div>
 <script src="assets/js/site.js?v={ASSET_VER}" defer></script>
 </body>
@@ -361,35 +373,16 @@ ORG = {
   "sameAs": []
 }
 
-def phone_mock():
-    return f"""
-<div class="phone" data-animate aria-hidden="true">
-  <div class="phone-screen">
-    <div class="srch">{ICONS['search']}<span class="srch-q" data-text="emergency plumber near me"></span><span class="srch-caret"></span></div>
-    <div class="pmap">
-      <svg viewBox="0 0 292 128" preserveAspectRatio="xMidYMid slice">
-        <path class="road" d="M-10 30 C 60 20, 120 60, 200 40 S 300 50, 310 30"/>
-        <path class="road" d="M40 -10 C 60 40, 30 80, 70 140"/>
-        <path class="road" d="M180 -10 C 170 50, 220 70, 230 140"/>
-        <path class="road-2" d="M-10 90 L 310 100"/>
-        <path class="road-2" d="M120 -10 L 110 140"/>
-        <path class="road-2" d="M250 -10 L 270 140"/>
-        <g class="pin" transform="translate(60 66)"><path d="M0 -14a8 8 0 0 1 8 8c0 6-8 14-8 14S-8 0-8-6a8 8 0 0 1 8-8z"/></g>
-        <g class="pin" transform="translate(236 78)"><path d="M0 -14a8 8 0 0 1 8 8c0 6-8 14-8 14S-8 0-8-6a8 8 0 0 1 8-8z"/></g>
-        <g transform="translate(158 62)"><g class="pin-you"><path d="M0 -20a11 11 0 0 1 11 11c0 8-11 20-11 20S-11-1-11-9A11 11 0 0 1 0-20z"/><circle class="pin-you-dot" cx="0" cy="-9" r="4"/></g></g>
-      </svg>
-    </div>
-    <ol class="plist">
-      <li class="you">
-        <div class="l-name">Your business</div>
-        <div class="l-meta">Plumber · Somerville, NJ · Open now</div>
-        <div class="l-actions"><span class="call">Call</span><span>Directions</span><span>Website</span></div>
-      </li>
-      <li><div class="bar-name"></div><div class="bar w60"></div><div class="bar w40"></div></li>
-      <li><div class="bar-name"></div><div class="bar w75"></div><div class="bar w40"></div></li>
-    </ol>
-  </div>
-</div>"""
+def report_rows():
+    return """<ul class="report-rows">
+    <li><span class="r-k">Google rankings</span><span class="r-v">Not in the top 20 for “water heater repair somerville”</span><span class="r-s warn">Fix first</span></li>
+    <li><span class="r-k">Google Maps listing</span><span class="r-v">Missing hours and service categories</span><span class="r-s warn">Fix first</span></li>
+    <li><span class="r-k">AI answers</span><span class="r-v">Not mentioned by Google’s AI or ChatGPT</span><span class="r-s info">Opportunity</span></li>
+    <li><span class="r-k">Site speed on phones</span><span class="r-v">Slow to load; images aren’t compressed</span><span class="r-s warn">Fix first</span></li>
+    <li><span class="r-k">First impression</span><span class="r-v">Looks dated next to local competitors</span><span class="r-s info">Opportunity</span></li>
+    <li><span class="r-k">Reviews</span><span class="r-v">Steady and recent</span><span class="r-s ok">Strong</span></li>
+  </ul>"""
+
 
 def report_mock():
     return f"""
@@ -402,14 +395,7 @@ def report_mock():
       <span class="sc-n">41</span><span class="sc-l">of 100</span>
     </div>
   </div>
-  <ul class="report-rows">
-    <li><span class="r-k">Google rankings</span><span class="r-v">Not in the top 20 for “water heater repair somerville”</span><span class="r-s warn">Fix first</span></li>
-    <li><span class="r-k">Google Maps listing</span><span class="r-v">Missing hours and service categories</span><span class="r-s warn">Fix first</span></li>
-    <li><span class="r-k">AI answers</span><span class="r-v">Not mentioned by Google’s AI or ChatGPT</span><span class="r-s info">Opportunity</span></li>
-    <li><span class="r-k">Site speed on phones</span><span class="r-v">Slow to load; images aren’t compressed</span><span class="r-s warn">Fix first</span></li>
-    <li><span class="r-k">First impression</span><span class="r-v">Looks dated next to local competitors</span><span class="r-s info">Opportunity</span></li>
-    <li><span class="r-k">Reviews</span><span class="r-v">Steady and recent</span><span class="r-s ok">Strong</span></li>
-  </ul>
+  {report_rows()}
   <div class="report-foot"><strong>Your top 3 fixes</strong><div class="line w90"></div><div class="line w80"></div><div class="line w65"></div></div>
 </div>"""
 
@@ -437,13 +423,15 @@ def mock_article():
   <div class="ranks"><span>“water heater cost nj” <b>#2</b></span><span>“tankless vs tank” <b>#1</b></span><span>“water heater replacement somerville” <b>#3</b></span></div>
 </div>"""
 
-def mock_ad():
+def mock_ad(illustrated=False):
     # v1.6: looks like a real Facebook ad — brand-colored avatar, "photo" with sky, blue button, reactions line
     sun = '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>'
+    image = ('<img src="assets/img/roofing-example.svg" alt="" width="460" height="174">' if illustrated
+             else sun + ICONS["home"])
     return f"""
 <div class="mock mock-ad" aria-hidden="true">
   <div class="ad-head"><div class="avatar">YB</div><div><strong>Your Business Roofing</strong><span>Sponsored · <i class="globe"></i></span></div></div>
-  <div class="ad-img">{sun}{ICONS['home']}</div>
+  <div class="ad-img">{image}</div>
   <div class="ad-text">Free roof inspection for Somerset County homeowners</div>
   <div class="ad-cta"><span>yourbusiness.com</span><span class="b">Book inspection</span></div>
   <div class="ad-react"><i class="like"></i><i class="love"></i> 48 · 12 comments · 6 shares</div>

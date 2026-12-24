@@ -1,5 +1,5 @@
 from partials import *
-from page_home import faq_list
+from sections import faq_list
 
 FAQ_ALL = [
     ("How long does SEO take?",

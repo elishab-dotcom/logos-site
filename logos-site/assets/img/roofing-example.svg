@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384">
+  <defs>
+    <linearGradient id="sky" x2=".23" y2="1">
+      <stop stop-color="#75b0de"/><stop offset=".61" stop-color="#d4ebf6"/><stop offset="1" stop-color="#f2f2d8"/>
+    </linearGradient>
+    <radialGradient id="sunlight" cx="0" cy=".25" r=".8">
+      <stop stop-color="#fffae1" stop-opacity=".88"/><stop offset="1" stop-color="#f7f1ce" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="roof" x2=".25" y2="1">
+      <stop stop-color="#536e8e"/><stop offset=".55" stop-color="#314f6d"/><stop offset="1" stop-color="#1a334c"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".32" y2="1">
+      <stop stop-color="#142e48"/><stop offset=".63" stop-color="#3e6382"/><stop offset="1" stop-color="#86a8b8"/>
+    </linearGradient>
+    <pattern id="shingles" width="76" height="32" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .125 .81 1 0 0)">
+      <path fill="#adc3d6" opacity=".14" d="M0 0h39v7H0zM18 16h18v7H18zM44 24h32v7H44z"/>
+      <path fill="#102744" opacity=".28" d="M24 8h38v7H24zM0 24h19v7H0zM51 16h15v7H51z"/>
+      <path fill="none" stroke="#0e2339" stroke-opacity=".53" stroke-width="1.5" d="M0 7h76M0 15h76M0 23h76M0 31h76M11 0v7M39 0v7M64 0v7M24 8v7M51 8v7M5 16v7M36 16v7M66 16v7M19 24v7M44 24v7"/>
+      <path stroke="#a4bdd3" stroke-opacity=".4" d="M0 8h76M0 24h76"/>
+    </pattern>
+    <pattern id="boards" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="skewY(-3)">
+      <path fill="#849ca3" opacity=".52" d="M0 0h12v1.8H0z"/>
+      <path fill="#fff" opacity=".66" d="M0 9h12v2H0z"/>
+    </pattern>
+    <pattern id="shakes" width="35" height="30" patternUnits="userSpaceOnUse" patternTransform="skewY(-3)">
+      <path fill="#edf3e9" opacity=".34" d="M0 0h15v14H0zM25 15h10v14H25z"/>
+      <path fill="none" stroke="#486b75" stroke-opacity=".5" stroke-width="1.4" d="M0 14h35M0 29h35M15 0v14M5 15v14M25 15v14"/>
+    </pattern>
+    <pattern id="brick" width="29" height="15" patternUnits="userSpaceOnUse" patternTransform="skewY(7)">
+      <path fill="none" stroke="#f7d3b7" stroke-opacity=".6" d="M0 6h29M0 14h29M15 6v8M2 0v6"/>
+    </pattern>
+    <g id="sash">
+      <path fill="#faf9ee" d="M0 0h61v139H0z"/>
+      <path fill="url(#glass)" d="M5 5h51v128H5z"/>
+      <path fill="#c7e1e9" opacity=".28" d="M5 78L56 33v23L5 101zM5 108l51-45v6l-51 45z"/>
+      <path stroke="#f9f9ed" stroke-width="3" d="M30 4v129M4 37h53M4 101h53"/>
+      <path stroke="#f9f9ed" stroke-width="6" d="M4 69h53"/>
+    </g>
+    <path id="canopy" d="M-12 81Q-33 61-19 49Q-30 33-9 28Q-12 8 12 13Q21-3 37 8Q56-10 68 16Q85 9 88 31Q109 33 103 49Q124 67 99 83Q89 105 63 92Q43 113 26 96Q5 108-12 81Z"/>
+    <g id="oak">
+      <use href="#canopy" fill="#335e5c"/>
+      <use href="#canopy" transform="translate(-3 -3) scale(.92 .81)" fill="#679068"/>
+      <use href="#canopy" transform="translate(4 -2) scale(.58 .48)" fill="#a3bd7e"/>
+      <path fill="#294c50" d="M42 158L39 90L9 62L41 84L44 46L48 87L80 65L49 94L53 158Z"/>
+    </g>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h960v384H0z"/>
+  <path fill="url(#sunlight)" d="M0 0h960v384H0z"/>
+  <g fill="#fff" opacity=".77">
+    <path d="M0 120V87Q22 71 51 80Q72 48 115 74Q162 63 180 97L262 109Z"/>
+    <path d="M681 137Q715 120 750 125Q765 104 794 109Q834 47 884 90Q945 77 960 99V129Z"/>
+    <path d="M727 74Q767 70 784 66Q797 60 813 67L849 69Z"/>
+  </g>
+  <g fill="none" stroke="#456b83" stroke-linecap="round" stroke-width="2.8">
+    <path d="M148 50q9 0 14 7q2-7 11-10M180 33q7 0 10 5q3-6 8-6"/>
+  </g>
+  <use href="#oak" transform="translate(83 137) scale(1.4)"/>
+  <use href="#oak" transform="translate(758 149) scale(1.3)"/>
+  <use href="#oak" transform="translate(874 70) scale(1.8)"/>
+  <use href="#oak" transform="translate(-43 91) scale(1.7)"/>
+  <use href="#oak" transform="translate(3 196) scale(.96)"/>
+  <use href="#oak" transform="translate(866 196) scale(1.4)"/>
+  <path fill="#476c6c" d="M0 320L960 288V384H0Z"/>
+
+  <!-- Recessed left wing and the main shingled roof. -->
+  <path fill="#7c959e" d="M46 283L208 242V384H46Z"/>
+  <path fill="url(#boards)" d="M46 283L208 242V384H46Z"/>
+  <path fill="#264559" opacity=".53" d="M46 283L126 275V341L46 309Z"/>
+  <g transform="translate(52 326) scale(.8) skewY(-4)">
+    <path fill="#d8e7e4" d="M-6-9H68V0H-6Z"/>
+    <use href="#sash"/>
+  </g>
+  <path fill="#243e56" d="M19 284L184 138L364 141L207 277L19 296Z"/>
+  <path fill="url(#shingles)" d="M19 284L184 138L364 141L207 277Z"/>
+  <path fill="#fff8e5" d="M19 284L202 267V278L19 296Z"/>
+  <path fill="#142d44" d="M131 260L325 47L850 304V384H131Z"/>
+  <path fill="#607e8b" d="M489 250L841 299V384H489Z"/>
+  <path fill="url(#roof)" d="M324 45L667 88L865 316L513 273Z"/>
+  <path fill="url(#shingles)" d="M324 45L667 88L865 316L513 273Z"/>
+  <path fill="#112b45" d="M324 45L329 39L664 81L671 92L650 95Z"/>
+  <path fill="#99b4c7" d="M329 39L664 81L666 84L327 42Z"/>
+  <path fill="#c6d8db" d="M505 269L848 311V325L505 286Z"/>
+  <path stroke="#f2f6ee" stroke-width="4" d="M507 269L848 311"/>
+
+  <!-- Brick chimney and its shadow across the shingles. -->
+  <path fill="#112741" opacity=".6" d="M608 125L660 90L721 151L674 157Z"/>
+  <path fill="#b76c50" d="M589 38L625 34L664 39V129L628 137L589 132Z"/>
+  <path fill="url(#brick)" d="M589 38L625 34L664 39V129L628 137L589 132Z"/>
+  <path fill="#422f36" opacity=".47" d="M625 34L664 39V129L625 137Z"/>
+  <path fill="#482f33" d="M589 45L663 49V56L589 49Z"/>
+  <path fill="#fbdfb7" d="M582 34L625 29L671 35V46L625 41L582 46Z"/>
+  <path fill="#74514a" d="M625 29L671 35V46L625 41Z"/>
+  <path fill="#10283b" d="M583 123L625 128L669 121L675 133L625 142L581 135Z"/>
+
+  <!-- Sunlit clapboard gable with a deep projecting cornice. -->
+  <path fill="#f1ecda" d="M124 258L323 49L500 255V384H124Z"/>
+  <path fill="url(#boards)" d="M124 258L323 49L500 255V384H124Z"/>
+  <path fill="#456479" opacity=".47" d="M124 327V255L323 49L500 255V312L328 124Z"/>
+  <path fill="#193750" d="M121 287L323 80L504 286L524 279L322 42L107 265Z"/>
+  <path fill="#fffef2" d="M95 267L322 38L527 274L511 282L322 67L107 284Z"/>
+  <path fill="#b5c9ce" d="M107 284L322 67L511 282L506 286L322 77L111 289Z"/>
+  <path fill="#172d43" d="M90 263L322 31L534 273L525 279L322 47L96 274Z"/>
+  <path fill="#90aabc" d="M90 263L322 31L91 267Z"/>
+  <path fill="#d9e5e1" d="M112 279L151 274V292L112 296ZM124 295H139V384H124Z"/>
+  <path fill="#fffdf2" d="M111 273L154 269V280L111 284ZM124 292H132V384H124Z"/>
+  <circle cx="319" cy="170" r="26" fill="#506777" opacity=".44"/>
+  <circle cx="315" cy="165" r="25" fill="#fffdf0"/>
+  <circle cx="315" cy="165" r="19" fill="#29485d"/>
+  <path stroke="#a9c4c8" stroke-width="3" d="M303 154H327M298 161H332M298 168H332M301 175H329"/>
+  <g transform="translate(213 236) skewY(-3)">
+    <path fill="#526e7d" opacity=".44" d="M-14-14H203V154H-14Z"/>
+    <path fill="#14354b" d="M-8-5H192V149H-8Z"/>
+    <path fill="#fffdf0" d="M-17-19H201V-8H-17ZM-11-8H194V-3H-11Z"/>
+    <use href="#sash"/><use href="#sash" x="62"/><use href="#sash" x="124"/>
+  </g>
+
+  <!-- Nearer cross-gable, shingle siding and a second tier of roofing. -->
+  <path fill="#112b43" opacity=".45" d="M340 384L543 163L731 172L890 348V384Z"/>
+  <path fill="#1b3447" d="M544 151L713 166L896 362V384H425Z"/>
+  <path fill="url(#roof)" d="M544 151L713 166L896 362L700 346Z"/>
+  <path fill="url(#shingles)" d="M544 151L713 166L896 362L700 346Z"/>
+  <path fill="#142d44" d="M715 166L723 166L900 357L896 363Z"/>
+  <path fill="#162c46" d="M542 153L547 145L718 161L726 173Z"/>
+  <path fill="#8faabd" d="M547 145L718 161L720 164L546 148Z"/>
+  <path fill="#bcd2d9" d="M689 344L897 361V373L689 358Z"/>
+  <path stroke="#fbfbf1" stroke-width="5" d="M689 343L897 360"/>
+  <path fill="#9db7b2" d="M389 327L540 158L688 339V384H389Z"/>
+  <path fill="url(#shakes)" d="M389 327L540 158L688 339V384H389Z"/>
+  <path fill="#1b425c" opacity=".51" d="M389 384V328L540 158L688 339V384L551 222L410 384Z"/>
+  <path fill="#264357" d="M379 359L540 186L682 362L702 351L539 148L364 336Z"/>
+  <path fill="#fbfaed" d="M355 342L540 144L708 348L693 356L540 171L370 354Z"/>
+  <path fill="#172d43" d="M350 337L540 135L713 344L706 351L540 151L357 345Z"/>
+  <path fill="#90aabc" d="M350 337L540 135L351 341Z"/>
+  <path fill="#fffff3" d="M363 346L405 344V354L363 357ZM666 346H706V356H666Z"/>
+  <g transform="translate(476 280) skewY(-3)">
+    <path fill="#36576a" d="M-8 0H134V119H-8Z"/>
+    <path fill="#fffdf1" d="M-13-14H137V-3H-13Z"/>
+    <use href="#sash"/><use href="#sash" x="63"/>
+  </g>
+  <use href="#oak" transform="translate(-91 298) scale(1.6)"/>
+  <use href="#oak" transform="translate(898 311) scale(1.15)"/>
+</svg>

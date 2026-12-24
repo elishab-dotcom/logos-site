@@ -1,0 +1,164 @@
+/* Expanded home, company and service pages. Keep the same type, colors and controls. */
+.feature { padding: clamp(56px, 5.6vw, 84px) 0; }
+.feature p, .about-top p:not(.eyebrow), .service-intro { color: var(--ink-2); line-height: 1.65; text-wrap: pretty; }
+.feature p:last-child, .page-hero p:last-child, .feature h2:last-child { margin-bottom: 0; }
+.feature h2, .page-hero h1 { text-wrap: balance; }
+.feature-heading { max-width: 76ch; margin-bottom: 40px; }
+.feature-heading p, .editorial > div:first-child > h2 + p { font-size: 1.125rem; }
+.editorial { display: grid; grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr); align-items: start; gap: clamp(40px, 7vw, 106px); }
+.editorial > div + div, .editorial > ol, .editorial > dl { min-width: 0; }
+.text-link { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+.text-link svg, .sector-links svg { width: 18px; height: 18px; flex: none; }
+.text-link:hover, .sector-links a:hover span { text-decoration: underline; }
+.feature .scope { padding-left: 16px; margin-top: 26px; border-left: 3px solid var(--blue-soft); font-size: .95rem; }
+.feature.band-navy p, .feature.band-navy dd { color: #d0e0f1; }
+@media (min-width: 1024px) and (min-height: 670px) {
+  .anchor-copy { position: sticky; top: calc(var(--header-h) + 36px); }
+}
+@media (min-width: 1024px) {
+  .hero { padding: 46px 0 50px; }
+  .hero-visual { padding: 14px 0; }
+  .hero h1 { text-wrap: balance; max-width: none; font-size: clamp(46px, 4.62vw, 56px); }
+  .service-top h1 { max-width: 20ch; }
+  .hero .lede { max-width: 58ch; text-wrap: pretty; }
+}
+.hero .form-note a { white-space: nowrap; }
+.hero .eyebrow, .service-top .eyebrow { text-wrap: balance; }
+.service-intro, .about-top p:not(.eyebrow) { font-size: 1.125rem; max-width: 60ch; }
+.service-intro { margin-bottom: var(--s4); }
+.about-top h1 { max-width: none; }
+.about-mark { justify-self: center; width: min(66%, 184px); height: auto; }
+#approach .editorial > div:first-child p { color: var(--blue-deep); }
+#services .feature-heading { margin-bottom: 22px; }
+.service-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 8%; }
+.service-pair article { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 15px; }
+.service-pair h3 { font-size: 1.9rem; margin: 0; }
+.service-pair p { margin-bottom: 4px; }
+.service-pair a { justify-self: start; }
+.example { margin: 0; width: 100%; max-width: 460px; justify-self: center; align-self: center; }
+.example .mock { width: 100%; }
+.example figcaption { margin-top: 12px; font-size: .8125rem; color: var(--ink-2); text-align: center; }
+.example .mock-ad .ad-img { height: auto; aspect-ratio: 2.55; }
+.example .ad-img img { width: 100%; height: 100%; object-fit: cover; }
+.example .mock-snippet .title { color: var(--blue-deep); font-size: 1.125rem; }
+.example .mock-snippet .result { padding: 16px; }
+.example .mock-snippet .desc { font-size: .9375rem; }
+.example .mock-snippet .pos { margin-top: 16px; }
+.service-pair .example { margin: 12px auto; max-width: 410px; }
+.service-pair .example .ad-img { aspect-ratio: 3.7; }
+.service-pair .example .mock-ad .ad-text { font-size: .9375rem; }
+.sector-links { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 7%; margin-bottom: 34px; }
+.sector-links li { border-top: 1px solid #bdcfe4; }
+.sector-links a { display: block; height: 100%; padding: 20px 0; text-decoration: none; }
+.sector-links span { display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 12px; color: var(--blue-deep); font-size: 1.125rem; }
+.sector-links p { font-size: 1rem; margin-top: 4px; max-width: 49ch; }
+.definition-list { margin: 0; }
+.definition-list > div { padding: 21px 0; border-top: 1px solid var(--rule); }
+.definition-list > div:last-child { padding-bottom: 0; }
+.definition-list dt { font-size: 1.125rem; color: var(--navy); font-weight: 600; }
+.definition-list dd { margin: 5px 0 0; font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+.band-navy .definition-list > div { border-color: #345171; }
+.band-navy .definition-list dt { color: white; }
+#how-logos-works { padding-bottom: 0; }
+#how-logos-works .definition-list { margin-top: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+#how-logos-works .definition-list > div { display: grid; grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr); gap: clamp(40px,7vw,106px); }
+#how-logos-works dd { margin: 0; font-size: 1.0625rem; }
+.timeline { list-style: none; counter-reset: step; }
+.timeline li { position: relative; padding: 3px 0 34px 62px; counter-increment: step; }
+.timeline li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 38px; height: 38px; display: grid; place-items: center; background: var(--navy); color: white; border-radius: 50%; font-size: 1rem; font-weight: 500; }
+.timeline li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 45px; bottom: 7px; border-left: 1px solid var(--blue-soft); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline h3, .advantages h3 { margin-bottom: 8px; line-height: 1.2; }
+.timeline p, .advantages p { font-size: 1rem; }
+.service-links { border-bottom: 1px solid var(--rule); }
+@media (min-width: 1051px) { .home-index { display: none; } }
+.full-index { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.service-links a, .service-links summary { font-size: .95rem; text-decoration: none; font-weight: 500; display: block; padding: 18px 0; color: var(--blue-deep); }
+.service-links a:hover { text-decoration: underline; }
+.service-links details { display: none; }
+.service-links summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; color: var(--navy); }
+.service-links summary svg { width: 18px; height: 18px; }
+.service-links details[open] svg { transform: rotate(180deg); }
+.advantages { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 36px 4.5%; list-style: none; }
+.advantages > li { padding-top: 20px; border-top: 1px solid #becfe5; }
+.advantages svg { width: 24px; height: 24px; color: var(--cta); margin-bottom: 15px; }
+.advantages h3 { font-size: 1.4rem; }
+.work-list { border-top: 1px solid var(--rule); }
+.work-list details { border-bottom: 1px solid var(--rule); }
+.work-list summary { display: flex; gap: 12px; align-items: center; justify-content: space-between; cursor: pointer; color: var(--navy); font-weight: 600; padding: 19px 0; }
+.work-list summary::-webkit-details-marker, .service-links summary::-webkit-details-marker { display: none; }
+.work-list summary svg, .feature .faq summary svg { margin-right: 5px; flex: none; width: 20px; height: 20px; color: var(--blue); }
+.work-list details[open] svg { transform: rotate(45deg); }
+.work-list summary:hover, .work-list details[open] summary { color: var(--blue-deep); }
+.work-list p { padding-bottom: 22px; margin-top: -5px; max-width: 62ch; font-size: 1rem; }
+#content-marketing { padding-top: 0; }
+#content-marketing .wrap::before { content: ""; grid-column: 1 / -1; height: 1px; background: var(--rule); }
+#content-marketing .wrap { row-gap: 56px; }
+#content-marketing .definition-list > div:first-child { border: 0; padding-top: 0; }
+#expectations .editorial > div:first-child h2 { font-size: clamp(1.875rem, 3vw, 2.45rem); }
+.consult .btn { margin-top: 10px; }
+.consult p:last-of-type { font-weight: 600; color: white; }
+.feature .btn, .service-top .btn, .mobile-cta .btn { text-wrap: balance; white-space: normal; line-height: 1.3; text-align: center; }
+.feature .btn, .service-top .btn { padding-block: 12px; }
+@media (max-width: 1050px) {
+  .full-index { display: none; }
+  .service-links details { display: block; }
+  .service-links details a { padding: 12px 0; border-top: 1px solid var(--rule); }
+  .advantages { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  .hero { padding-block: 46px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(302px, 38%); gap: 32px; }
+  .hero .hero-visual { padding-block: 0; }
+  .hero-visual::before { inset: 13% -5%; }
+  .hero h1 { font-size: clamp(38px, 4.8vw, 48px); max-width: none; }
+  .hero .lede { font-size: 1.05rem; margin-bottom: 20px; }
+  .hero-form { padding: 18px; }
+  .hero-form .form-inline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-form .btn { grid-column: 1 / -1; }
+  .page-hero.about-top .wrap { grid-template-columns: minmax(0,1fr) 185px; }
+  .page-hero.service-top .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .service-top h1 { font-size: 2.5rem; }
+  .service-intro { font-size: 1.05rem; }
+  .example .mock { padding: 14px; }
+  .service-pair { column-gap: 5%; }
+}
+@media (max-width: 760px) {
+  .service-top h1 { max-width: none; }
+  .hero h1 { text-wrap: balance; max-width: 23ch; font-size: clamp(31px, 8.5vw, 40px); }
+  .hero .lede { text-wrap: pretty; }
+  .about-mark { display: none; }
+  .feature { padding-block: 46px; }
+  .editorial, .service-pair, .sector-links, .advantages, #how-logos-works .definition-list > div { grid-template-columns: minmax(0,1fr); }
+  .editorial { gap: 24px; }
+  .feature-heading { margin-bottom: 26px; }
+  .feature-heading p, .editorial > div:first-child > h2 + p, .about-top p:not(.eyebrow), .service-intro { font-size: 1.0625rem; }
+  .hero .eyebrow, .service-top .eyebrow { letter-spacing: .09em; font-size: .72rem; }
+  .service-pair article { row-gap: 12px; }
+  .service-pair .example { margin: 0 0 8px; }
+  .service-pair .example .ad-img { aspect-ratio: 2.55; }
+  .service-pair h3 { font-size: 1.55rem; }
+  .example .mock { padding: 14px; }
+  .example .mock-snippet .title { font-size: 1rem; }
+  .example .mock-ad .ad-cta { gap: 4px; padding: 6px; font-size: .75rem; }
+  .example .mock-ad .ad-cta .b { padding-inline: 6px; }
+  .sector-links { margin-bottom: 20px; }
+  .sector-links a { padding: 15px 0; }
+  .feature .btn, .service-top .btn { width: 100%; }
+  .timeline li { padding-left: 45px; padding-bottom: 24px; }
+  .timeline li::before { width: 30px; height: 30px; }
+  .timeline li:not(:last-child)::after { left: 14px; top: 36px; }
+  .timeline h3, .advantages h3 { font-size: 1.25rem; }
+  .advantages { gap: 17px; }
+  .advantages > li { position: relative; padding: 18px 0 0 32px; }
+  .advantages svg { position: absolute; top: 19px; left: 0; width: 21px; height: 21px; }
+  #content-marketing .wrap { row-gap: 28px; }
+  #how-logos-works .definition-list > div { gap: 4px; }
+  .definition-list > div { padding: 16px 0; }
+}
+@media print {
+  .service-links, .preview-banner { display: none; }
+  .anchor-copy { position: static; }
+  .feature, .page-hero { padding: 16px 0; }
+  .feature li, .definition-list > div { break-inside: avoid; }
+}

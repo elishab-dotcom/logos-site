@@ -67,45 +67,65 @@
     window.addEventListener("resize", function () { if (window.innerWidth >= 1024) closeMobile(); });
   }
 
-  /* ---------- Hero search animation (the one moment) ---------- */
+  /* The hero is a static final result by default. Type the query and move the
+     highlighted listing up one place at a time the first time it comes into view. */
   var phone = document.querySelector(".phone[data-animate]");
-  if (phone) {
-    var q = phone.querySelector(".srch-q");
-    var text = q ? q.getAttribute("data-text") || "" : "";
-    if (reduce || !q) {
-      if (q) q.textContent = text;
-      phone.classList.add("is-results", "is-you", "is-done");
-    } else {
-      q.textContent = "";
-      var i = 0;
-      var start = function () {
-        var tick = function () {
-          if (i <= text.length) {
-            q.textContent = text.slice(0, i);
-            i++;
-            var ch = text.charAt(i - 1);
-            setTimeout(tick, ch === " " ? 110 : 45 + Math.random() * 40);
-          } else {
-            setTimeout(function () { phone.classList.add("is-results"); }, 250);
-            if (phone.__climb) { // v1.8: climb to #1 first (defined in the v1.8 block below)
-              setTimeout(function () { phone.__climb(function () { phone.classList.add("is-you"); setTimeout(function () { phone.classList.add("is-done"); }, 350); }); }, 1400);
-            } else {
-              setTimeout(function () { phone.classList.add("is-you"); }, 950);
-              setTimeout(function () { phone.classList.add("is-done"); }, 1300);
-            }
-          }
-        };
-        setTimeout(tick, 500);
-      };
-      if ("IntersectionObserver" in window) {
-        var seen = false;
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) { if (en.isIntersecting && !seen) { seen = true; start(); io.disconnect(); } });
-        }, { threshold: 0.3 });
-        io.observe(phone);
-      } else { start(); }
+  if (phone && !reduce && window.matchMedia && "IntersectionObserver" in window && Element.prototype.animate) {
+    var query = phone.querySelector(".srch-q");
+    var list = phone.querySelector(".plist");
+    var you = list.querySelector(".you");
+    var search = query.textContent;
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function finishPhone() {
+      query.textContent = search;
+      if (you.previousElementSibling) list.prepend(you);
+      phone.classList.remove("is-typing", "is-climbing");
+      phone.classList.add("is-done");
     }
+
+    function climb() {
+      var above = you.previousElementSibling;
+      if (!above || motion.matches) { finishPhone(); return; }
+      var step = above.offsetHeight;
+      list.insertBefore(you, above);
+      var options = { duration: 370, easing: "cubic-bezier(.2,.75,.2,1)" };
+      you.animate([{ transform: "translateY(" + step + "px)" }, { transform: "none" }], options);
+      above.animate([{ transform: "translateY(-" + step + "px)" }, { transform: "none" }], options);
+      setTimeout(climb, 485);
+    }
+
+    function typeQuery() {
+      if (motion.matches) { finishPhone(); return; }
+      var n = query.textContent.length + 1;
+      query.textContent = search.slice(0, n);
+      if (n < search.length) {
+        setTimeout(typeQuery, search[n - 1] === " " ? 105 : 44);
+      } else {
+        phone.classList.remove("is-typing");
+        setTimeout(climb, 650);
+      }
+    }
+
+    var phoneObserver = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.intersectionRatio >= .53; })) return;
+      phoneObserver.disconnect();
+      if (motion.matches) return;
+      list.appendChild(you);
+      query.textContent = "";
+      phone.classList.add("is-typing", "is-climbing");
+      setTimeout(typeQuery, 150);
+    }, { threshold: .53 });
+    phoneObserver.observe(phone);
   }
+
+
+  // Collapse the narrow page index before the browser positions its anchor.
+  document.querySelectorAll(".service-links details").forEach(function (menu) {
+    menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) menu.open = false;
+    });
+  });
 
   /* ---------- Forms ---------- */
   document.querySelectorAll("form[data-validate]").forEach(function (form) {
@@ -187,7 +207,7 @@
     var pv = document.createElement("div");
     pv.className = "preview-banner";
     pv.setAttribute("role", "note");
-    pv.textContent = "Preview \u2014 not live yet. Designed and built by Elisha Bugasch. Please don\u2019t share this link.";
+    pv.textContent = "Logos website preview \u00b7 For review only";
     document.body.insertBefore(pv, document.body.firstChild);
   }
 
@@ -297,43 +317,10 @@
   }
 })();
 
-/* ---------- v1.8 preview: ranking climb (hero) + New Jersey map (home closing) ----------
-   Climb: "Your business" starts at #4 and passes the other listings to #1 (the hero code above calls phone.__climb).
-   Map: starts zoomed in on one pin, pulls out to the whole state, pins pop up, then real searches appear around NJ.
-   Under reduced motion neither runs: the hero shows the finished result and the map shows every pin. */
+/* ---------- New Jersey map (home closing) ---------- */
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* 1) Ranking climb */
-  var phone = document.querySelector(".phone[data-animate]");
-  var list = phone && phone.querySelector(".plist");
-  var you = list && list.querySelector(".you");
-  if (!reduce && phone && list && you) {
-    var others = list.querySelectorAll("li:not(.you)");
-    if (others.length) list.appendChild(others[others.length - 1].cloneNode(true));
-    list.appendChild(you); // starts last
-    phone.classList.add("climb");
-    phone.__climb = function (done) {
-      var step = function () {
-        var prev = you.previousElementSibling;
-        if (!prev) {
-          setTimeout(function () { you.style.transition = ""; list.querySelectorAll("li").forEach(function (li) { li.style.transition = ""; }); }, 450);
-          done(); return;
-        }
-        var a = you.getBoundingClientRect().top, b = prev.getBoundingClientRect().top;
-        list.insertBefore(you, prev);
-        var pairs = [[you, a - you.getBoundingClientRect().top], [prev, b - prev.getBoundingClientRect().top]];
-        pairs.forEach(function (p) { p[0].style.transition = "none"; p[0].style.transform = "translateY(" + p[1] + "px)"; });
-        void list.offsetHeight;
-        pairs.forEach(function (p) { p[0].style.transition = "transform .45s cubic-bezier(.2,.8,.2,1)"; p[0].style.transform = ""; });
-        setTimeout(step, 650);
-      };
-      step();
-    };
-  }
-
-  /* 2) New Jersey map */
   var map = document.querySelector("[data-njmap]");
   if (!map || reduce || !("IntersectionObserver" in window)) return;
   map.classList.add("js-on");
@@ -389,4 +376,38 @@
   });
   window.scrollTo(0, 0);
   window.addEventListener("load", function () { if (!moved) window.scrollTo(0, 0); });
+})();
+
+(function(){
+  const dialog = document.querySelector('#audit-example');
+  if (!dialog) return;
+  const trigger = document.querySelector('.sample-link');
+  trigger.addEventListener('click', () => {
+    dialog.showModal();
+    dialog.querySelector('.example-body').scrollTop = 0;
+  });
+  dialog.querySelector('.example-heading button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if(e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  dialog.querySelector('.example-end button').addEventListener('click', () => {
+    dialog.close();
+    const url = document.querySelector('.hero input[name="website"]');
+    url.focus({preventScroll:true});
+    url.scrollIntoView({block:"center", behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+})();
+
+(function(){
+  const website = document.getElementById('website-home_hero');
+  const email = document.getElementById('email-home_hero');
+  if(!website || !email) return;
+  website.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.isComposing && window.matchMedia('(max-width:760px)').matches) {
+      e.preventDefault();
+      email.focus();
+    }
+  });
 })();
