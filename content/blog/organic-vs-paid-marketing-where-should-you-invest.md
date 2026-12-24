@@ -2,7 +2,7 @@
 published: false
 title: 'Organic vs. Paid Marketing: Where Should You Invest?'
 description: Learn the differences between organic and paid marketing, their costs and benefits, and how to allocate your marketing budget for sustainable business growth.
-category: Local business
+category: SEO
 date: 2026-12-23
 query: Is organic or paid marketing better for my business?
 cover: /media/blog/organic-vs-paid-marketing-comparison.webp
