@@ -1,8 +1,8 @@
 ---
 published: false
 title: How Meta Ads Target the Right Customers for Your Business
-description: Test
-category: SEO
+description: Learn how Meta Ads use artificial intelligence, audience targeting and customer data to reach potential customers, improve advertising performance and generate more meaningful business results.
+category: Meta Ads
 date: 2026-12-23
 query: ''
 cover: ''
