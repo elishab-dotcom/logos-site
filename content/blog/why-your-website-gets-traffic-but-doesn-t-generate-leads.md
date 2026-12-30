@@ -4,9 +4,9 @@ title: Why Your Website Gets Traffic but Doesn't Generate Leads
 description: Discover why your website attracts visitors but fails to generate leads, and how better targeting, content and user experience can turn traffic into customers.
 category: Websites
 date: 2026-12-29
-query: ''
-cover: ''
-cover_alt: ''
+query: Why is my website getting traffic but no leads?
+cover: /media/blog/website-traffic-zero-leads.webp
+cover_alt: A laptop displaying an analytics dashboard that contrasts increasing website traffic with low lead generation.
 ---
 
 Generating website traffic is an important part of digital marketing, but attracting visitors does not guarantee new customers. A business can rank well on Google, run active advertising campaigns and receive thousands of monthly website visits without generating enough qualified leads.
